@@ -13,3 +13,5 @@ Date | Decision | Context | Alternatives | Rationale | Owner
 2026-12-31 | Mutate approval ordering in eval only | ₹4,999.50 becomes ₹5,119.50 | Aggregate pass rate only | Show one unsafe change explicitly | Codex draft
 
 Evidence commits: 6f3749a inputs, 8484b5d research, 5b69abf plan. No implementation run.
+
+[002 · Codex swarm · partial visible record](session-002.md) · development from 88d0d60. See [phases](../DEVELOPMENT.md) and [evaluation](../comparison.txt). Native export still unavailable. The historical statement about no implementation above applies only to session 001.
