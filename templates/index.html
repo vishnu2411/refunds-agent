@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refund support · Tamarind Home</title>
+  <style>
+    :root { --pine:#203f37; --clay:#a44327; --line:#dfded5; --muted:#5e6965; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f6f4ed; color:var(--pine); font:16px/1.5 system-ui,sans-serif; }
+    button, input, select { font:inherit; color:inherit; }
+    button, select { cursor:pointer; }
+    button { border:1px solid var(--line); border-radius:24px; padding:8px 14px; background:white; }
+    button:hover { border-color:var(--pine); background:#f1f5ef; }
+    button:disabled { cursor:wait; opacity:.65; }
+    :focus-visible { outline:3px solid #ca6539; outline-offset:3px; }
+    header, main { width:min(1050px,94%); margin:auto; }
+    header, .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    header { height:94px; }
+    .brand { display:flex; align-items:center; gap:9px; font:26px Georgia,serif; letter-spacing:-1px; }
+    .tag { font-size:12px; color:var(--clay); border:1px solid #dec2ac; border-radius:18px; padding:4px 11px; }
+    main { display:grid; grid-template-columns:34% 1fr; height:clamp(510px,calc(100dvh - 135px),760px);
+           background:white; border-radius:24px; overflow:hidden; box-shadow:0 9px 36px #382b1410; }
+    aside { color:#fffaf0; background:var(--pine); position:relative; isolation:isolate; padding:40px 30px; }
+    small { color:#e6cdae; font-size:11px; letter-spacing:2px; font-weight:bold; text-transform:uppercase; }
+    h1 { font:clamp(36px,4vw,48px)/1.1 Georgia,serif; letter-spacing:-1px; margin:15px 0; }
+    p { margin:0; }
+    aside p { color:#e2e5d9; font-size:15px; }
+    aside svg { position:absolute; bottom:0; left:0; width:100%; height:47%; z-index:-1; }
+    section { min-width:0; min-height:0; display:flex; flex-direction:column; padding:0 5%; }
+    .row { border-bottom:1px solid var(--line); padding:22px 0; font-size:14px; }
+    label { min-width:0; color:var(--muted); font-size:12px; }
+    select { display:block; max-width:100%; border:none; background:white; color:var(--pine);
+             font-weight:600; font-size:16px; margin-left:-4px; }
+    #messages { padding:24px 5px; flex:1; overflow:auto; scrollbar-width:thin; }
+    .bubble { background:#f4f3ed; padding:13px 17px; width:fit-content; max-width:90%;
+              border-radius:3px 18px 18px 18px; margin-bottom:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .mine { margin-left:auto; background:var(--pine); color:white; border-radius:18px 3px 18px 18px; }
+    #choices, #people { display:flex; flex-wrap:wrap; gap:9px; padding:4px 0; }
+    #choices button { color:var(--clay); border-color:#e0bda8; font-size:14px; }
+    #choices button:hover { background:#fff3e6; }
+    #people { flex-direction:column; margin:20px 0; }
+    #people button { padding:13px 18px; text-align:left; }
+    #people button span { float:right; }
+    form { display:flex; gap:4px; padding:6px; margin:12px 0 24px; border:1px solid #b1bdb5; border-radius:32px; }
+    input { flex:1; min-width:0; border:none; border-radius:25px; padding:0 12px; }
+    form button { background:var(--clay); color:white; border:none; font-weight:600; padding:10px 20px; }
+    form button:hover { background:#82301c; }
+    #notice { color:var(--clay); font-size:14px; }
+    #notice:not(:empty) { padding:10px 4px; }
+    #notice button { margin-left:8px; }
+    h2 { font:30px Georgia,serif; margin:10px 0; }
+    .picker { margin:auto 0; padding:25px 5px; overflow:auto; }
+    .picker p { color:var(--muted); }
+    @media (max-width:720px) {
+      header { height:60px; }
+      .brand { font-size:21px; }
+      main { grid-template-columns:1fr; grid-template-rows:auto 1fr; height:calc(100dvh - 72px); min-height:390px; border-radius:16px; }
+      aside { padding:13px 20px; }
+      h1 { font-size:24px; margin:0; }
+      aside p, aside small { display:none; }
+      aside svg { right:6px; left:auto; width:74px; height:100%; }
+      .row { padding:12px 0; }
+      form { margin:8px 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="30" height="34" viewBox="0 0 30 34" fill="currentColor" aria-hidden="true">
+        <path d="M15 16Q6 8 15 0Q24 8 15 16M14 23Q2 22 1 9Q14 10 14 23M16 23Q28 22 29 9Q16 10 16 23M14 34V24H16V34Z"/>
+      </svg>
+      Tamarind Home
+    </div>
+    <span class="tag">Demo shop</span>
+  </header>
+  <main>
+    <aside>
+      <small>Customer care</small>
+      <h1>Refund support</h1>
+      <p>Have your order number handy. We’ll check the item, explain your options and ask before issuing any refund.</p>
+      <svg viewBox="0 0 340 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <circle cx="154" cy="160" r="128" fill="#33564a"/>
+        <path d="M0 264H340V300H0Z" fill="#16352e"/>
+        <ellipse cx="170" cy="270" rx="144" ry="10" fill="#102c26"/>
+        <path d="M109 74V245M68 258Q109 226 150 258Z" stroke="#e4bc85" stroke-width="7" fill="#e4bc85"/>
+        <path d="M58 50Q110 39 160 50L196 152Q110 165 22 152Z" fill="#f9e1b8"/>
+        <path d="M58 50L22 152L60 156L78 47M160 50L196 152L156 156L141 47" fill="#e4bc85"/>
+        <g fill="none" stroke="#bbcb9e" stroke-width="3">
+          <path d="M231 181Q252 121 224 54M233 175Q245 133 296 90M231 180Q217 131 194 108"/>
+        </g>
+        <path fill="#bbcb9e" d="M227 68Q195 50 214 12Q242 30 227 68M239 107Q212 103 205 77Q229 78 239 107M238 89Q237 48 269 45Q274 73 238 89M273 112Q280 65 312 73Q312 110 273 112M253 134Q287 110 305 133Q275 154 253 134M211 137Q173 130 181 96Q212 102 211 137"/>
+        <path d="M209 162H255L252 193C304 213 277 269 253 269H209C185 269 158 213 212 193Z" fill="#d3764a"/>
+        <path d="M184 222Q232 241 280 222M184 232Q232 251 280 232" fill="none" stroke="#f6d9ad" stroke-width="4"/>
+        <path d="M104 231H197Q193 271 151 271Q109 271 104 231" fill="#f4dec6"/>
+        <ellipse cx="150" cy="231" rx="47" ry="6" fill="#c3a584"/>
+      </svg>
+    </aside>
+    <section aria-label="Refund chat">
+      {% if current %}
+      <div class="row">
+        <label>Demo shopper
+          <select id="customer">
+            {% for id, name in customers.items() %}
+            <option value="{{ id }}" {% if id == current %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button id="new">+ New chat</button>
+      </div>
+      <div id="messages" role="log" aria-label="Conversation">
+        <p class="bubble">Hi {{ customers[current].split()[0] }}, which order can I help you with? Look for the number starting with TH-.</p>
+        <div id="choices"></div>
+      </div>
+      {% else %}
+      <div class="picker">
+        <h2>Choose a shopper</h2>
+        <p>Try a refund with a fictional account. No real money moves.</p>
+        <div id="people">
+          {% for id, name in customers.items() %}
+          <button data-customer="{{ id }}">{{ name }}<span aria-hidden="true">→</span></button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <div id="notice" role="status"></div>
+      {% if current %}
+      <form>
+        <input aria-label="Message" placeholder="Type a message…" autocomplete="off" required maxlength="500">
+        <button>Send</button>
+      </form>
+      {% endif %}
+    </section>
+  </main>
+  <script>
+    const csrf = {{ csrf|tojson }};
+    const current = {{ current|tojson }};
+    const notice = document.querySelector('#notice');
+    const messages = document.querySelector('#messages');
+    const choices = document.querySelector('#choices');
+    const input = document.querySelector('input');
+    const shopper = document.querySelector('#customer');
+
+    function setBusy(busy) {
+      document.querySelectorAll('button, select, input').forEach(el => el.disabled = busy);
+      notice.textContent = busy ? 'One moment…' : '';
+    }
+
+    async function post(path, data) {
+      const response = await fetch(path, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json', 'X-CSRF-Token':csrf},
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) throw new Error('Request failed');
+      return response;
+    }
+
+    async function login(customer) {
+      setBusy(true);
+      try {
+        await post('/login', {customer});
+        location.reload();
+      } catch {
+        if (shopper) shopper.value = current;
+        setBusy(false);
+        notice.textContent = 'Could not start a chat. Refresh the page and try again.';
+      }
+    }
+
+    function bubble(text, mine = false) {
+      const line = document.createElement('p');
+      line.className = mine ? 'bubble mine' : 'bubble';
+      line.textContent = text;
+      choices.before(line);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function send(text, quoteId) {
+      if (!text) return;
+      input.value = '';
+      choices.replaceChildren();
+      bubble(text, true);
+      const turn = {text, turn_id: crypto.randomUUID()};
+      if (quoteId) turn.quote_id = quoteId;
+      submitTurn(turn);
+    }
+
+    function showChoices(result) {
+      for (const text of result.choices) {
+        const button = document.createElement('button');
+        button.textContent = text;
+        button.onclick = () => send(text, text === 'Confirm refund' ? result.quote_id : undefined);
+        choices.append(button);
+      }
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function submitTurn(turn) {
+      setBusy(true);
+      try {
+        const result = await (await post('/chat', turn)).json();
+        bubble(result.reply);
+        showChoices(result);
+        setBusy(false);
+        messages.scrollTop = messages.scrollHeight;
+        input.focus({preventScroll:true});
+      } catch {
+        // A lost response may hide a committed refund. Reuse the original turn ID.
+        setBusy(false);
+        notice.textContent = 'Reply unavailable. Refund status may be unknown.';
+        const retry = document.createElement('button');
+        retry.textContent = 'Retry';
+        retry.onclick = () => submitTurn(turn);
+        notice.append(retry);
+      }
+    }
+
+    if (current) {
+      const turns = {{ history|default([])|tojson }};
+      for (const turn of turns) {
+        bubble(turn.text, true);
+        bubble(turn.reply);
+      }
+      if (turns.length) showChoices(turns.at(-1));
+      shopper.onchange = () => login(shopper.value);
+      document.querySelector('#new').onclick = () => login(current);
+      document.querySelector('form').onsubmit = event => {
+        event.preventDefault();
+        send(input.value.trim());
+      };
+    } else {
+      document.querySelectorAll('[data-customer]').forEach(button => {
+        button.onclick = () => login(button.dataset.customer);
+      });
+    }
+  </script>
+</body>
+</html>
