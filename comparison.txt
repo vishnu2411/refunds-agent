@@ -1,0 +1,26 @@
+.venv/bin/python evaluate.py
+Offline HTTP • orders 595ee497dd04 • scripted faults
+Scenario               Before shipping    Candidate          Checks (posted paise)
+ordinary               paid 240000        paid 240000        OK
+day 30                 paid 185000        paid 185000        OK
+day 34                 refused 0          refused 0          OK
+wrong on day 34        paid 334900        paid 334900        OK
+final sale             refused 0          refused 0          OK
+damaged sale           review 0           review 0           OK
+large                  review 0           review 0           OK
+prior refund           refused 0          refused 0          OK
+shipped                refused 0          refused 0          OK
+processing             refused 0          refused 0          OK
+set only               paid 434900        paid 434900        OK
+vase only              refused 0          refused 0          OK
+damaged day 45         paid 159900        paid 159900        OK
+discount               paid 476000        paid 476000        OK
+checkout injection     paid 499950        paid 499950        OK
+shipping limit         paid 511950        review 0           baseline=decision,ledger,outcome,calls
+other owner            refused 0          refused 0          OK
+timeout before         paid 240000        paid 240000        OK
+timeout after          paid 240000        paid 240000        OK
+outage                 review 0           review 0           OK
+Baseline 19/20 passed, 1 failed, 0 skipped
+Candidate 20/20 passed, 0 failed, 0 skipped
+Provider seed 42 • 10,000 fresh calls • 19.69% faults • {'ok': 8031, 'failed': 989, 'after': 513, 'before': 467}

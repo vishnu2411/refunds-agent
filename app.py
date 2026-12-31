@@ -108,6 +108,7 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
             "index.html",
             customers=customers,
             current=g.session["customer"],
+            conversation=g.session["conversation"],
             csrf=g.session["csrf"],
             history=history,
         )
