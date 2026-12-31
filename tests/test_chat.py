@@ -16,19 +16,17 @@ class ChatTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.path = Path(temp.name)
-        self.client = create_app(self.path, ["after"]).test_client()
-        self.login("CU-1")
+        self.open_demo("CU-1")
 
     def headers(self):
-        page = self.client.get("/").text
+        page = self.client.get("/support").text
         token = json.loads(re.search(r"const csrf = (.*);", page)[1])
         return {"X-CSRF-Token": token}
 
-    def login(self, customer):
-        response = self.client.post(
-            "/login", headers=self.headers(), json={"customer": customer}
-        )
-        self.assertEqual(response.status_code, 200)
+    def open_demo(self, customer):
+        self.client = create_app(
+            self.path, ["after"], customer_id=customer
+        ).test_client()
         self.auth = self.headers()
 
     def send(self, text, token=None, tid=None):
@@ -51,7 +49,7 @@ class ChatTests(unittest.TestCase):
         self.assertEqual(len(events), 3)
         self.assertIn("Timeout after commit", str(events[-1]["payments"]))
         self.assertIn(events[-1]["settlement"][1], paid["reply"])
-        self.assertIn("Refunded", self.client.get("/").text)
+        self.assertIn("Refunded", self.client.get("/support").text)
         conflict = self.client.post(
             "/chat", headers=self.auth, json={"text": "another", "turn_id": "one"}
         )
@@ -71,7 +69,7 @@ class ChatTests(unittest.TestCase):
             )
         self.send("TH-1001")
         quote = self.send("ordinary")
-        self.login("CU-2")
+        self.open_demo("CU-2")
         self.assertEqual(
             self.send("Confirm refund", quote["quote_id"])["status"], "stale"
         )
@@ -94,11 +92,11 @@ class ChatTests(unittest.TestCase):
             )
 
     def test_contradiction_and_cancellation(self):
-        self.login("CU-2")
+        self.open_demo("CU-2")
         self.send("TH-1003")
         self.assertEqual(self.send("ordinary")["status"], "refused")
         self.assertEqual(self.send("wrong item")["status"], "review")
-        self.login("CU-4")
+        self.open_demo("CU-4")
         self.send("TH-1008")
         self.assertIn("Request cancellation review", self.send("ordinary")["choices"])
         case = self.send("Request cancellation review")
@@ -126,3 +124,29 @@ class ChatTests(unittest.TestCase):
             self.assertEqual(suggest("different item"), expected)
         call.side_effect = TimeoutError
         self.assertIsNone(suggest("different item"))
+
+    def test_home_resumes_chat_without_account_selection(self):
+        home = self.client.get("/").text
+        self.assertIn("Start a chat", home)
+        self.assertNotIn("Karthik", home)
+        support = self.client.get("/support").text
+        self.assertIn('href="/"', support)
+        self.assertNotIn("<select", support)
+        self.assertNotIn("TH-1003", support)
+        first = self.send("TH-1001")
+        self.assertIn("Resume chat", self.client.get("/").text)
+        self.assertIn(first["conversation"], self.client.get("/support").text)
+        for path, code in [("/login", 404), ("/new-chat", 400)]:
+            self.assertEqual(
+                self.client.post(
+                    path, headers=self.auth, json={"customer": "CU-2"}
+                ).status_code,
+                code,
+            )
+        self.assertEqual(
+            self.client.post("/new-chat", headers=self.auth, json={}).status_code, 200
+        )
+        self.auth = self.headers()
+        second = self.send("TH-1001")
+        self.assertNotEqual(first["conversation"], second["conversation"])
+        self.assertEqual(second["evidence"]["owner"], "CU-1")

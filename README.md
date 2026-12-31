@@ -2,6 +2,10 @@
 
 With Python 3.12, venv and GNU Make, run **`make run`** from the repository root. The first run downloads the pinned dependencies. Open http://127.0.0.1:5000 in a local browser. Stop with Ctrl+C. The default guided chat works offline after setup.
 
+The demo assumes Meera is already signed in. **Start a chat** shows only her orders. **Home** preserves the conversation, **Resume chat** returns to it and **New chat** clears the current conversation without changing the shopper.
+
+For Windows CMD, run `python app.py` inside the activated virtual environment after installing requirements. To test another fixture as the server operator, stop the server and set `DEMO_CUSTOMER_ID` before restarting (for example `set DEMO_CUSTOMER_ID=CU-2` in CMD). CU-1 through CU-4 correspond to Meera, Karthik, Shabnam and Daniel.
+
 | Demo shopper | Enter | Try |
 |---|---|---|
 | Meera | TH-1001 | Changed my mind → Confirm refund. Expect ₹2,400 on a healthy provider. |
@@ -11,7 +15,7 @@ With Python 3.12, venv and GNU Make, run **`make run`** from the repository root
 
 For a reproducible lost receipt, start with `DEMO_FAULTS=after make run` and confirm a fresh eligible item. Inspect the chat reference with `.venv/bin/python trace.py CHAT_REFERENCE`. Look for a timeout after commit followed by receipt lookup. Use `DEMO_FAULTS=fail,fail,fail make run` on another unpaid line to see unresolved payment review. Scripts apply to fresh attempts in sequence, then succeed. By default a fresh attempt has a 20% fault probability. Refunds persist across restarts and new chats. Run in a clean checkout for a fresh demo.
 
-**Operator view.** Run `.venv/bin/python trace.py` to list support cases. The local queue records requests for human attention. It sends no messages and grants no approvals. Chat, claims and fake provider ledgers live under ignored `instance/`. Keep all three together. Only use fictional inputs. The selector simulates an authenticated shopper for a local, single-process demo. Anyone at the browser can select any persona.
+**Operator view.** Run `.venv/bin/python trace.py` to list support cases. The local queue records requests for human attention. It sends no messages and grants no approvals. Chat, claims and fake provider ledgers live under ignored `instance/`. Keep all three together. Only use fictional inputs. The server binds every browser to the same demo account. Production use requires an authenticated identity per session.
 
 **Language.** Use an order ID, then select or type a reason. The confirmation button binds the current quote for five minutes. Optional GEMINI_API_KEY enables Gemini to suggest a choice from an unrecognized synthetic reason message. That text leaves the local machine when enabled. The model cannot issue a refund. Without a key or on error the page offers guided options.
 

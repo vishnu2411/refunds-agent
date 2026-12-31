@@ -8,8 +8,8 @@
     :root { --pine:#203f37; --clay:#a44327; --line:#dfded5; --muted:#5e6965; }
     * { box-sizing:border-box; }
     body { margin:0; background:#f6f4ed; color:var(--pine); font:16px/1.5 system-ui,sans-serif; }
-    button, input, select { font:inherit; color:inherit; }
-    button, select { cursor:pointer; }
+    button, input { font:inherit; color:inherit; }
+    button { cursor:pointer; }
     button { border:1px solid var(--line); border-radius:24px; padding:8px 14px; background:white; }
     button:hover { border-color:var(--pine); background:#f1f5ef; }
     button:disabled { cursor:wait; opacity:.65; }
@@ -29,19 +29,19 @@
     aside svg { position:absolute; bottom:0; left:0; width:100%; height:47%; z-index:-1; }
     section { min-width:0; min-height:0; display:flex; flex-direction:column; padding:0 5%; }
     .row { border-bottom:1px solid var(--line); padding:22px 0; font-size:14px; }
-    label { min-width:0; color:var(--muted); font-size:12px; }
-    select { display:block; max-width:100%; border:none; background:white; color:var(--pine);
-             font-weight:600; font-size:16px; margin-left:-4px; }
+    a { color:var(--pine); text-underline-offset:4px; }
+    .primary { display:inline-block; margin-top:24px; background:var(--clay); color:white;
+               padding:12px 22px; border-radius:28px; text-decoration:none; font-weight:600; }
+    .primary:hover { background:#82301c; }
+    section small { color:var(--muted); letter-spacing:0; margin-top:6px; overflow-wrap:anywhere; }
+    .row { flex-wrap:wrap; }
     #messages { padding:24px 5px; flex:1; overflow:auto; scrollbar-width:thin; }
     .bubble { background:#f4f3ed; padding:13px 17px; width:fit-content; max-width:90%;
               border-radius:3px 18px 18px 18px; margin-bottom:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
     .mine { margin-left:auto; background:var(--pine); color:white; border-radius:18px 3px 18px 18px; }
-    #choices, #people { display:flex; flex-wrap:wrap; gap:9px; padding:4px 0; }
+    #choices { display:flex; flex-wrap:wrap; gap:9px; padding:4px 0; }
     #choices button { color:var(--clay); border-color:#e0bda8; font-size:14px; }
     #choices button:hover { background:#fff3e6; }
-    #people { flex-direction:column; margin:20px 0; }
-    #people button { padding:13px 18px; text-align:left; }
-    #people button span { float:right; }
     form { display:flex; gap:4px; padding:6px; margin:12px 0 24px; border:1px solid #b1bdb5; border-radius:32px; }
     input { flex:1; min-width:0; border:none; border-radius:25px; padding:0 12px; }
     form button { background:var(--clay); color:white; border:none; font-weight:600; padding:10px 20px; }
@@ -98,35 +98,26 @@
       </svg>
     </aside>
     <section aria-label="Refund chat">
-      {% if current %}
+      {% if in_chat %}
       <div class="row">
-        <label>Demo shopper
-          <select id="customer">
-            {% for id, name in customers.items() %}
-            <option value="{{ id }}" {% if id == current %}selected{% endif %}>{{ name }}</option>
-            {% endfor %}
-          </select>
-        </label>
+        <a href="/">← Home</a>
+        <strong>{{ name }}</strong>
         <button id="new">+ New chat</button>
       </div>
       <small>Chat reference · {{ conversation }}</small>
       <div id="messages" role="log" aria-label="Conversation">
-        <p class="bubble">Hi {{ customers[current].split()[0] }}, which order can I help you with? Look for the number starting with TH-.</p>
+        <p class="bubble">Hi {{ name.split()[0] }}, which order can I help you with? Look for the number starting with TH-.</p>
         <div id="choices"></div>
       </div>
       {% else %}
       <div class="picker">
-        <h2>Choose a shopper</h2>
-        <p>Try a refund with a fictional account. No real money moves.</p>
-        <div id="people">
-          {% for id, name in customers.items() %}
-          <button data-customer="{{ id }}">{{ name }}<span aria-hidden="true">→</span></button>
-          {% endfor %}
-        </div>
+        <h2>Welcome, {{ name.split()[0] }}</h2>
+        <p>Check a return, request a refund or ask for help with your order.</p>
+        <a class="primary" href="/support">{{ 'Resume chat' if history else 'Start a chat' }} →</a>
       </div>
       {% endif %}
       <div id="notice" role="status"></div>
-      {% if current %}
+      {% if in_chat %}
       <form>
         <input aria-label="Message" placeholder="Type a message…" autocomplete="off" required maxlength="500">
         <button>Send</button>
@@ -134,17 +125,18 @@
       {% endif %}
     </section>
   </main>
+  {% if in_chat %}
   <script>
     const csrf = {{ csrf|tojson }};
-    const current = {{ current|tojson }};
+
     const notice = document.querySelector('#notice');
     const messages = document.querySelector('#messages');
     const choices = document.querySelector('#choices');
     const input = document.querySelector('input');
-    const shopper = document.querySelector('#customer');
+
 
     function setBusy(busy) {
-      document.querySelectorAll('button, select, input').forEach(el => el.disabled = busy);
+      document.querySelectorAll('button, input').forEach(el => el.disabled = busy);
       notice.textContent = busy ? 'One moment…' : '';
     }
 
@@ -158,13 +150,13 @@
       return response;
     }
 
-    async function login(customer) {
+    async function newChat() {
       setBusy(true);
       try {
-        await post('/login', {customer});
+        await post('/new-chat', {});
         location.reload();
       } catch {
-        if (shopper) shopper.value = current;
+
         setBusy(false);
         notice.textContent = 'Could not start a chat. Refresh the page and try again.';
       }
@@ -218,24 +210,19 @@
       }
     }
 
-    if (current) {
-      const turns = {{ history|default([])|tojson }};
-      for (const turn of turns) {
-        bubble(turn.text, true);
-        bubble(turn.reply);
-      }
-      if (turns.length) showChoices(turns.at(-1));
-      shopper.onchange = () => login(shopper.value);
-      document.querySelector('#new').onclick = () => login(current);
-      document.querySelector('form').onsubmit = event => {
-        event.preventDefault();
-        send(input.value.trim());
-      };
-    } else {
-      document.querySelectorAll('[data-customer]').forEach(button => {
-        button.onclick = () => login(button.dataset.customer);
-      });
+    const turns = {{ history|tojson }};
+    for (const turn of turns) {
+      bubble(turn.text, true);
+      bubble(turn.reply);
     }
+    if (turns.length) showChoices(turns.at(-1));
+    else showChoices({choices: [...{{ orders|tojson }}, 'Talk to support']});
+    document.querySelector('#new').onclick = newChat;
+    document.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      send(input.value.trim());
+    };
   </script>
+  {% endif %}
 </body>
 </html>

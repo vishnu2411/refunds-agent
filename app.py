@@ -25,10 +25,14 @@ CREATE TABLE IF NOT EXISTS turns (
 """
 
 
-def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
+def create_app(
+    directory: Path = Path("instance"), faults=None, *, customer_id: str = "CU-1"
+) -> Flask:
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=8192, TRUSTED_HOSTS=["localhost", "127.0.0.1"])
     customers = {c["id"]: c["name"] for c in json.loads(SEED.read_text())["customers"]}
+    if customer_id not in customers:
+        raise ValueError("Unknown DEMO_CUSTOMER_ID")
     chat = Chat(load_orders(), Payments(directory, faults))
     chat.payments.recover()
     path = directory / "chat.db"
@@ -42,7 +46,8 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
         g.db = sqlite3.connect(path)
         g.db.row_factory = sqlite3.Row
         g.session = g.db.execute(
-            "SELECT * FROM sessions WHERE id=?", (request.cookies.get("sid"),)
+            "SELECT * FROM sessions WHERE id=? AND customer=?",
+            (request.cookies.get("sid"), customer_id),
         ).fetchone()
         if request.method == "POST":
             if (
@@ -70,7 +75,7 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
             response.set_cookie("sid", g.new_sid, httponly=True, samesite="Strict")
         return response
 
-    def start(customer=""):
+    def start():
         g.new_sid = secrets.token_urlsafe()
         with g.db:
             if g.session:
@@ -80,7 +85,7 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
                 (
                     g.new_sid,
                     secrets.token_urlsafe(),
-                    customer,
+                    customer_id,
                     secrets.token_hex(12),
                     "{}",
                 ),
@@ -90,6 +95,7 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
         ).fetchone()
 
     @app.get("/")
+    @app.get("/support")
     def index():
         if not g.session:
             start()
@@ -106,20 +112,24 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
             )
         return render_template(
             "index.html",
-            customers=customers,
-            current=g.session["customer"],
+            name=customers[customer_id],
+            in_chat=request.path == "/support",
+            orders=[
+                order.id
+                for order in chat.orders.values()
+                if order.customer_id == customer_id
+            ],
             conversation=g.session["conversation"],
             csrf=g.session["csrf"],
             history=history,
         )
 
-    @app.post("/login")
-    def login():
-        customer = request.json.get("customer")
-        if not isinstance(customer, str) or customer not in customers:
+    @app.post("/new-chat")
+    def new_chat():
+        if request.json:
             abort(400)
         with lock:
-            start(customer)
+            start()
         return {"ok": True}
 
     @app.post("/chat")
@@ -137,7 +147,8 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
         payload = json.dumps(data, sort_keys=True)
         with lock:
             session = g.db.execute(
-                "SELECT * FROM sessions WHERE id=?", (request.cookies.get("sid"),)
+                "SELECT * FROM sessions WHERE id=? AND customer=?",
+                (request.cookies.get("sid"), customer_id),
             ).fetchone()
             if not session or not session["customer"]:
                 abort(403)
@@ -177,4 +188,7 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
 
 if __name__ == "__main__":
     script = os.getenv("DEMO_FAULTS")
-    create_app(faults=script.split(",") if script else None).run()
+    create_app(
+        faults=script.split(",") if script else None,
+        customer_id=os.getenv("DEMO_CUSTOMER_ID", "CU-1"),
+    ).run()

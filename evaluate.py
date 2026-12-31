@@ -116,9 +116,9 @@ def rows(folder: Path, name: str, sql: str) -> list:
 
 
 def exercise(folder: Path, case: Case) -> tuple[str, list[str]]:
-    client = create_app(folder, list(case.faults)).test_client()
-    client.get("/")
     owner = f"CU-{case.customer}"
+    client = create_app(folder, list(case.faults), customer_id=owner).test_client()
+    client.get("/support")
     order = f"TH-{case.number}"
     responses = []
     issues = []
@@ -135,7 +135,6 @@ def exercise(folder: Path, case: Case) -> tuple[str, list[str]]:
         responses.append(result)
         return result
 
-    post("/login", customer=owner)
     result = send(order)
     if case.item:
         result = send(case.item)
