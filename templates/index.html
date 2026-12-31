@@ -52,6 +52,18 @@
     h2 { font:30px Georgia,serif; margin:10px 0; }
     .picker { margin:auto 0; padding:25px 5px; overflow:auto; }
     .picker p { color:var(--muted); }
+    .account { overflow:auto; padding-bottom:20px; }
+    .account .row { flex-wrap:wrap; }
+    .account form { display:block; padding:0; margin:0; border:0; }
+    .account label { display:block; margin-top:18px; font-weight:600; font-size:14px; }
+    .account input { display:block; width:100%; padding:12px 14px; border:1px solid #b1bdb5; border-radius:12px; margin-top:5px; }
+    .account .quiet { padding:6px; background:white; color:var(--clay); font-size:14px; }
+    .account .primary { width:100%; padding:13px; }
+    .order { display:block; margin:12px 0; border:1px solid var(--line); border-radius:15px; padding:15px; text-decoration:none; }
+    .order:hover { border-color:var(--clay); background:#fffaf5; }
+    .order span { float:right; font-size:13px; color:var(--clay); }
+    .order p { margin-top:5px; }
+    .error { color:var(--clay); margin-top:12px; }
     @media (max-width:720px) {
       header { height:60px; }
       .brand { font-size:21px; }
@@ -79,7 +91,7 @@
     <aside>
       <small>Customer care</small>
       <h1>Refund support</h1>
-      <p>Have your order number handy. We’ll check the item, explain your options and ask before issuing any refund.</p>
+      <p>Select a purchase from My Orders. We’ll check your options and ask before issuing a refund.</p>
       <svg viewBox="0 0 340 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <circle cx="154" cy="160" r="128" fill="#33564a"/>
         <path d="M0 264H340V300H0Z" fill="#16352e"/>
@@ -97,24 +109,62 @@
         <ellipse cx="150" cy="231" rx="47" ry="6" fill="#c3a584"/>
       </svg>
     </aside>
-    <section aria-label="Refund chat">
+    <section class="{{ 'chat' if in_chat else 'account' }}" aria-label="Customer support">
       {% if in_chat %}
       <div class="row">
-        <a href="/">← Home</a>
+        <a href="/">← My Orders</a>
         <strong>{{ name }}</strong>
         <button id="new">+ New chat</button>
       </div>
       <small>Chat reference · {{ conversation }}</small>
       <div id="messages" role="log" aria-label="Conversation">
-        <p class="bubble">Hi {{ name.split()[0] }}, which order can I help you with? Look for the number starting with TH-.</p>
+        <p class="bubble">Hi {{ name.split()[0] }}, {% if history %}let’s review your request.{% else %}which order can I help you with?{% endif %}</p>
         <div id="choices"></div>
       </div>
-      {% else %}
+      {% elif view == 'login' %}
       <div class="picker">
-        <h2>Welcome, {{ name.split()[0] }}</h2>
-        <p>Check a return, request a refund or ask for help with your order.</p>
-        <a class="primary" href="/support">{{ 'Resume chat' if history else 'Start a chat' }} →</a>
+        <h2>Sign in</h2>
+        <p>View your orders and request a refund.</p>
+        <form action="/login" method="post">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <label>Email address<input type="email" name="email" autocomplete="username" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+          {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+          <button class="primary">Sign in</button>
+        </form>
       </div>
+      {% else %}
+      <div class="row">
+        {% if order %}<a href="/">← My Orders</a>{% endif %}
+        <strong>{{ name }}</strong>
+        <form action="/logout" method="post">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="quiet">Sign out</button>
+        </form>
+      </div>
+      {% if view == 'orders' %}
+        <h2>My Orders</h2>
+        {% if active %}<a href="/support">Resume chat →</a>{% endif %}
+        {% for purchase in orders %}
+        <a class="order" href="/orders/{{ purchase.id }}">
+          <span>{{ purchase.status|capitalize }} →</span>
+          <strong>{{ purchase.id }}</strong>
+          <p>{{ purchase.items|map(attribute='name')|join(' · ') }}</p>
+        </a>
+        {% else %}<p>You have no orders yet.</p>{% endfor %}
+      {% else %}
+        <h2>Order {{ order.id }}</h2>
+        <p>{{ order.status|capitalize }}{% if order.days is not none %} · {{ order.days }} days ago{% endif %}</p>
+        {% for item in order.items %}
+        <div class="row"><strong>{{ item.name }}{% if item.final_sale %} · Final sale{% endif %}</strong>{{ item.paid|money }}</div>
+        {% endfor %}
+        <div class="row">Shipping <strong>{{ order.shipping|money }}</strong></div>
+        <form method="post" action="/orders/{{ order.id }}/refund">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="primary">Request a refund →</button>
+        </form>
+        <p>Opens a new chat for this order. No refund is issued yet.</p>
+      {% endif %}
       {% endif %}
       <div id="notice" role="status"></div>
       {% if in_chat %}

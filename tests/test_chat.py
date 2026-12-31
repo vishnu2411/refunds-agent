@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from app import create_app
 from refunds.intent import suggest
+from tests.accounts import login
 
 
 class ChatTests(unittest.TestCase):
@@ -24,9 +25,8 @@ class ChatTests(unittest.TestCase):
         return {"X-CSRF-Token": token}
 
     def open_demo(self, customer):
-        self.client = create_app(
-            self.path, ["after"], customer_id=customer
-        ).test_client()
+        self.client = create_app(self.path, ["after"]).test_client()
+        login(self.client, customer)
         self.auth = self.headers()
 
     def send(self, text, token=None, tid=None):
@@ -127,7 +127,7 @@ class ChatTests(unittest.TestCase):
 
     def test_home_resumes_chat_without_account_selection(self):
         home = self.client.get("/").text
-        self.assertIn("Start a chat", home)
+        self.assertIn("My Orders", home)
         self.assertNotIn("Karthik", home)
         support = self.client.get("/support").text
         self.assertIn('href="/"', support)
@@ -136,7 +136,7 @@ class ChatTests(unittest.TestCase):
         first = self.send("TH-1001")
         self.assertIn("Resume chat", self.client.get("/").text)
         self.assertIn(first["conversation"], self.client.get("/support").text)
-        for path, code in [("/login", 404), ("/new-chat", 400)]:
+        for path, code in [("/login", 409), ("/new-chat", 400)]:
             self.assertEqual(
                 self.client.post(
                     path, headers=self.auth, json={"customer": "CU-2"}

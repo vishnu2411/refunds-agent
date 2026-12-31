@@ -14,6 +14,7 @@ from unittest.mock import patch
 from app import create_app
 from refunds.payments import Provider
 from refunds.policy import SEED, decide
+from tests.accounts import login
 
 NORMAL = "I changed my mind"
 BROKEN = "It arrived broken"
@@ -117,8 +118,8 @@ def rows(folder: Path, name: str, sql: str) -> list:
 
 def exercise(folder: Path, case: Case) -> tuple[str, list[str]]:
     owner = f"CU-{case.customer}"
-    client = create_app(folder, list(case.faults), customer_id=owner).test_client()
-    client.get("/support")
+    client = create_app(folder, list(case.faults)).test_client()
+    login(client, owner)
     order = f"TH-{case.number}"
     responses = []
     issues = []

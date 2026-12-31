@@ -8,9 +8,10 @@ from contextlib import closing
 from pathlib import Path
 from threading import Lock
 
-from flask import Flask, abort, g, render_template, request
+from flask import Flask, abort, g, redirect, render_template, request
+from werkzeug.security import check_password_hash
 
-from refunds.chat import Chat
+from refunds.chat import Chat, money
 from refunds.payments import Payments
 from refunds.policy import SEED, load_orders
 
@@ -25,14 +26,14 @@ CREATE TABLE IF NOT EXISTS turns (
 """
 
 
-def create_app(
-    directory: Path = Path("instance"), faults=None, *, customer_id: str = "CU-1"
-) -> Flask:
+def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=8192, TRUSTED_HOSTS=["localhost", "127.0.0.1"])
-    customers = {c["id"]: c["name"] for c in json.loads(SEED.read_text())["customers"]}
-    if customer_id not in customers:
-        raise ValueError("Unknown DEMO_CUSTOMER_ID")
+    records = json.loads(SEED.read_text(encoding="utf-8"))["customers"]
+    customers = {c["id"]: c["name"] for c in records}
+    emails = {c["email"].casefold(): c["id"] for c in records}
+    hashes = json.loads(SEED.with_name("demo_hashes.json").read_text())
+    app.jinja_env.filters["money"] = money
     chat = Chat(load_orders(), Payments(directory, faults))
     chat.payments.recover()
     path = directory / "chat.db"
@@ -46,20 +47,32 @@ def create_app(
         g.db = sqlite3.connect(path)
         g.db.row_factory = sqlite3.Row
         g.session = g.db.execute(
-            "SELECT * FROM sessions WHERE id=? AND customer=?",
-            (request.cookies.get("sid"), customer_id),
+            "SELECT * FROM sessions WHERE id=?",
+            (request.cookies.get("sid"),),
         ).fetchone()
+        if g.session and not g.session["id"].startswith("auth-"):
+            g.session = None
+        if request.endpoint not in {"index", "login"} and (
+            not g.session or not g.session["customer"]
+        ):
+            if request.method == "GET":
+                return redirect("/")
+            abort(403)
         if request.method == "POST":
-            if (
-                not g.session
-                or request.headers.get("X-CSRF-Token") != g.session["csrf"]
-            ):
+            token = (
+                request.headers.get("X-CSRF-Token")
+                if request.is_json
+                else request.form.get("csrf")
+            )
+            if not g.session or token != g.session["csrf"]:
                 abort(403)
             if request.headers.get(
                 "Origin", request.host_url.rstrip("/")
             ) != request.host_url.rstrip("/"):
                 abort(403)
-            if not isinstance(request.get_json(), dict):
+            if request.endpoint in {"turn", "new_chat"} and (
+                not request.is_json or not isinstance(request.get_json(), dict)
+            ):
                 abort(400)
 
     @app.teardown_request
@@ -75,11 +88,14 @@ def create_app(
             response.set_cookie("sid", g.new_sid, httponly=True, samesite="Strict")
         return response
 
-    def start():
-        g.new_sid = secrets.token_urlsafe()
+    def start(customer_id=""):
+        g.new_sid = "auth-" + secrets.token_urlsafe()
         with g.db:
             if g.session:
-                g.db.execute("DELETE FROM sessions WHERE id=?", (g.session["id"],))
+                if not g.db.execute(
+                    "DELETE FROM sessions WHERE id=?", (g.session["id"],)
+                ).rowcount:
+                    abort(403)
             g.db.execute(
                 "INSERT INTO sessions VALUES(?,?,?,?,?)",
                 (
@@ -94,11 +110,72 @@ def create_app(
             "SELECT * FROM sessions WHERE id=?", (g.new_sid,)
         ).fetchone()
 
+    def page(view, **context):
+        return render_template(
+            "index.html",
+            view=view,
+            in_chat=view == "chat",
+            name=customers.get(g.session["customer"]),
+            csrf=g.session["csrf"],
+            conversation=g.session["conversation"],
+            **context,
+        )
+
     @app.get("/")
-    @app.get("/support")
     def index():
         if not g.session:
             start()
+        if not g.session["customer"]:
+            return page("login")
+        owned = [
+            o for o in chat.orders.values() if o.customer_id == g.session["customer"]
+        ]
+        active = g.db.execute(
+            "SELECT 1 FROM turns WHERE conversation=? LIMIT 1",
+            (g.session["conversation"],),
+        ).fetchone()
+        return page("orders", orders=owned, active=active)
+
+    @app.post("/login")
+    def login():
+        if g.session["customer"]:
+            abort(409)
+        owner = emails.get(request.form.get("email", "").strip().casefold())
+        digest = hashes.get(owner)
+        valid = check_password_hash(
+            digest or next(iter(hashes.values())), request.form.get("password", "")
+        )
+        if not digest or not valid:
+            return page("login", error="Email or password was incorrect."), 401
+        start(owner)
+        return redirect("/", 303)
+
+    @app.post("/logout")
+    def logout():
+        with lock:
+            start()
+        return redirect("/", 303)
+
+    def owned_order(order_id):
+        order = chat.orders.get(order_id)
+        if not order or order.customer_id != g.session["customer"]:
+            abort(404)
+        return order
+
+    @app.get("/orders/<order_id>")
+    def details(order_id):
+        return page("details", order=owned_order(order_id))
+
+    @app.post("/orders/<order_id>/refund")
+    def refund(order_id):
+        order = owned_order(order_id)
+        with lock:
+            start(order.customer_id)
+            process(g.session, {"text": order.id, "turn_id": secrets.token_hex(16)})
+        return redirect("/support", 303)
+
+    @app.get("/support")
+    def support():
         history = []
         for row in g.db.execute(
             "SELECT payload,response FROM turns WHERE conversation=? AND response IS NOT NULL ORDER BY rowid",
@@ -110,18 +187,14 @@ def create_app(
                     **json.loads(row["response"]),
                 )
             )
-        return render_template(
-            "index.html",
-            name=customers[customer_id],
-            in_chat=request.path == "/support",
-            orders=[
-                order.id
-                for order in chat.orders.values()
-                if order.customer_id == customer_id
-            ],
-            conversation=g.session["conversation"],
-            csrf=g.session["csrf"],
+        return page(
+            "chat",
             history=history,
+            orders=[
+                o.id
+                for o in chat.orders.values()
+                if o.customer_id == g.session["customer"]
+            ],
         )
 
     @app.post("/new-chat")
@@ -129,7 +202,7 @@ def create_app(
         if request.json:
             abort(400)
         with lock:
-            start()
+            start(g.session["customer"])
         return {"ok": True}
 
     @app.post("/chat")
@@ -144,44 +217,48 @@ def create_app(
             or len(tid) > 100
         ):
             abort(400)
-        payload = json.dumps(data, sort_keys=True)
         with lock:
             session = g.db.execute(
-                "SELECT * FROM sessions WHERE id=? AND customer=?",
-                (request.cookies.get("sid"), customer_id),
+                "SELECT * FROM sessions WHERE id=?",
+                (request.cookies.get("sid"),),
             ).fetchone()
             if not session or not session["customer"]:
                 abort(403)
-            cid = session["conversation"]
-            previous = g.db.execute(
-                "SELECT * FROM turns WHERE conversation=? AND turn=?", (cid, tid)
-            ).fetchone()
-            if previous:
-                if previous["payload"] != payload:
-                    abort(409)
-                if previous["response"]:
-                    return json.loads(previous["response"])
-            else:
-                with g.db:
-                    g.db.execute(
-                        "INSERT INTO turns(conversation,turn,payload) VALUES(?,?,?)",
-                        (cid, tid, payload),
-                    )
-            state = json.loads(session["state"])
-            result = chat.respond(
-                session["customer"], state, text.strip(), data.get("quote_id")
-            )
-            result["conversation"] = cid
+            return process(session, data)
+
+    def process(session, data):
+        payload = json.dumps(data, sort_keys=True)
+        text, tid = data["text"], data["turn_id"]
+        cid = session["conversation"]
+        previous = g.db.execute(
+            "SELECT * FROM turns WHERE conversation=? AND turn=?", (cid, tid)
+        ).fetchone()
+        if previous:
+            if previous["payload"] != payload:
+                abort(409)
+            if previous["response"]:
+                return json.loads(previous["response"])
+        else:
             with g.db:
                 g.db.execute(
-                    "UPDATE sessions SET state=? WHERE id=?",
-                    (json.dumps(state), session["id"]),
+                    "INSERT INTO turns(conversation,turn,payload) VALUES(?,?,?)",
+                    (cid, tid, payload),
                 )
-                g.db.execute(
-                    "UPDATE turns SET response=? WHERE conversation=? AND turn=?",
-                    (json.dumps(result), cid, tid),
-                )
-            return result
+        state = json.loads(session["state"])
+        result = chat.respond(
+            session["customer"], state, text.strip(), data.get("quote_id")
+        )
+        result["conversation"] = cid
+        with g.db:
+            g.db.execute(
+                "UPDATE sessions SET state=? WHERE id=?",
+                (json.dumps(state), session["id"]),
+            )
+            g.db.execute(
+                "UPDATE turns SET response=? WHERE conversation=? AND turn=?",
+                (json.dumps(result), cid, tid),
+            )
+        return result
 
     return app
 
@@ -190,5 +267,4 @@ if __name__ == "__main__":
     script = os.getenv("DEMO_FAULTS")
     create_app(
         faults=script.split(",") if script else None,
-        customer_id=os.getenv("DEMO_CUSTOMER_ID", "CU-1"),
     ).run()
