@@ -3,8 +3,15 @@
 import json
 import os
 from http.client import HTTPException
+from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from dotenv import load_dotenv
+
+load_dotenv(
+    Path(__file__).resolve().parents[1] / ".env", override=False, interpolate=False
+)
 
 MODEL = "gemini-2.5-flash"
 PROMPT_VERSION = "reason-1"
