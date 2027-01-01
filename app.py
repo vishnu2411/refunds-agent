@@ -34,7 +34,10 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
     emails = {c["email"].casefold(): c["id"] for c in records}
     hashes = json.loads(SEED.with_name("demo_hashes.json").read_text())
     app.jinja_env.filters["money"] = money
-    chat = Chat(load_orders(), Payments(directory, faults))
+    seed = directory / "orders.json"
+    chat = Chat(
+        load_orders(seed if seed.exists() else SEED), Payments(directory, faults)
+    )
     chat.payments.recover()
     path = directory / "chat.db"
     with closing(sqlite3.connect(path)) as db:
