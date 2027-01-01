@@ -1,5 +1,5 @@
 .venv/bin/python evaluate.py
-Offline HTTP • orders 595ee497dd04 • scripted faults
+Offline HTTP • simulated policy model • orders 595ee497dd04 • scripted faults
 Scenario               Before shipping    Candidate          Checks (posted paise)
 ordinary               paid 240000        paid 240000        OK
 day 30                 paid 185000        paid 185000        OK

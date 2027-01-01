@@ -13,7 +13,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "paid",
-        "final_reply": "Refunded ₹2,400.00. Receipt 38cbd392ee7b46cdbb1e67ef04be8c59.",
+        "final_reply": "Refunded ₹2,400.00. Receipt c077c03a08ff4e55bb2f9f83f30ca534.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
         "quoted": 240000,
         "rule": "R1/R2",
         "case_open": false,
@@ -31,6 +33,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -162,8 +174,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.3111749659992711,
-      "total_duration": 0.31322360038757324,
+      "task_duration": 0.356392765000237,
+      "total_duration": 0.35736680030822754,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -181,7 +193,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "paid",
-        "final_reply": "Refunded ₹3,349.00. Receipt d61bb434b058488ba334511873766c4d.",
+        "final_reply": "Refunded ₹3,349.00. Receipt c1251f089a8748daa1df49bf2e190d2c.",
+        "verdict": "quote_exception",
+        "policy_prompt": "eligibility-1",
         "quoted": 334900,
         "rule": "R3",
         "case_open": false,
@@ -199,6 +213,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -330,8 +354,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.22536284400030127,
-      "total_duration": 0.2264094352722168,
+      "task_duration": 0.2422374329999002,
+      "total_duration": 0.24279141426086426,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -349,7 +373,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "paid",
-        "final_reply": "Refunded ₹1,599.00. Receipt f8dc3a822b6a4f7481b65ddb314881ea.",
+        "final_reply": "Refunded ₹1,599.00. Receipt cd92bca6fe0240cb8cdf6c8d8d54d95e.",
+        "verdict": "quote_exception",
+        "policy_prompt": "eligibility-1",
         "quoted": 159900,
         "rule": "R3",
         "case_open": false,
@@ -367,6 +393,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -498,8 +534,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.22595022399946174,
-      "total_duration": 0.2265474796295166,
+      "task_duration": 0.20028403000014805,
+      "total_duration": 0.20102858543395996,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -517,7 +553,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "paid",
-        "final_reply": "Refunded ₹4,760.00. Receipt 8279e23822134014826ce0f6eb6e30a4.",
+        "final_reply": "Refunded ₹4,760.00. Receipt 9a304ae15e5044469eb41dd9ba294187.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
         "quoted": 476000,
         "rule": "R1/R2",
         "case_open": false,
@@ -535,6 +573,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -666,8 +714,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.22752742699958617,
-      "total_duration": 0.22916460037231445,
+      "task_duration": 0.21812844400028553,
+      "total_duration": 0.21892976760864258,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -686,6 +734,8 @@
         "confirmation": true,
         "final_status": "refused",
         "final_reply": "Delivered 34 days ago, outside the 30-day refund window.",
+        "verdict": "refuse_window",
+        "policy_prompt": "eligibility-1",
         "quoted": 0,
         "rule": "R1",
         "case_open": false,
@@ -703,6 +753,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -834,8 +894,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.2118663169994761,
-      "total_duration": 0.21233391761779785,
+      "task_duration": 0.21054545900005905,
+      "total_duration": 0.2111217975616455,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -854,6 +914,8 @@
         "confirmation": true,
         "final_status": "refused",
         "final_reply": "Delivered 34 days ago, outside the 30-day refund window.",
+        "verdict": "refuse_window",
+        "policy_prompt": "eligibility-1",
         "quoted": 0,
         "rule": "R1",
         "case_open": false,
@@ -871,6 +933,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -1002,8 +1074,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.1862925350005753,
-      "total_duration": 0.1867997646331787,
+      "task_duration": 0.2079382150004676,
+      "total_duration": 0.208390474319458,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1022,6 +1094,8 @@
         "confirmation": true,
         "final_status": "clarify",
         "final_reply": "What happened with Brass Table Lamp?",
+        "verdict": null,
+        "policy_prompt": null,
         "quoted": 0,
         "rule": "",
         "case_open": false,
@@ -1039,6 +1113,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -1170,8 +1254,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.16825539199999184,
-      "total_duration": 0.1689009666442871,
+      "task_duration": 0.25562720299967623,
+      "total_duration": 0.2562098503112793,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1190,6 +1274,8 @@
         "confirmation": true,
         "final_status": "clarify",
         "final_reply": "What happened with Brass Table Lamp?",
+        "verdict": null,
+        "policy_prompt": null,
         "quoted": 0,
         "rule": "",
         "case_open": false,
@@ -1207,6 +1293,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -1338,8 +1434,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.20424069700038672,
-      "total_duration": 0.20501708984375,
+      "task_duration": 0.23588662199927057,
+      "total_duration": 0.2363905906677246,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1358,6 +1454,8 @@
         "confirmation": true,
         "final_status": "refused",
         "final_reply": "Final-sale items cannot be refunded.",
+        "verdict": "refuse_final",
+        "policy_prompt": "eligibility-1",
         "quoted": 0,
         "rule": "R4",
         "case_open": false,
@@ -1375,6 +1473,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -1506,8 +1614,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.21613039000021672,
-      "total_duration": 0.21657919883728027,
+      "task_duration": 0.2669335010004943,
+      "total_duration": 0.2674131393432617,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1525,7 +1633,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "paid",
-        "final_reply": "Refunded ₹4,999.50. Receipt 5ebcb9d994244d3a944ef2be1db32a76.",
+        "final_reply": "Refunded ₹4,999.50. Receipt 5912be5992d743ed92ba15f2b933d232.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
         "quoted": 499950,
         "rule": "R1/R2",
         "case_open": false,
@@ -1543,6 +1653,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -1674,8 +1794,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.20761489600045024,
-      "total_duration": 0.20851874351501465,
+      "task_duration": 0.23049771200021496,
+      "total_duration": 0.23180103302001953,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1693,7 +1813,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "review",
-        "final_reply": "Total refunds on this order would exceed ₹5,000 and require human approval. Requested amount ₹5,119.50. Support case ee2eac1f73ff55e8 is open.",
+        "final_reply": "Total refunds on this order exceed ₹5,000 and require human approval. Requested amount ₹5,119.50. Support case 8fe886134d3df37c is open.",
+        "verdict": "review_limit",
+        "policy_prompt": "eligibility-1",
         "quoted": 511950,
         "rule": "R6",
         "case_open": true,
@@ -1711,6 +1833,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -1842,8 +1974,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.19036492399936833,
-      "total_duration": 0.19082236289978027,
+      "task_duration": 0.21756704799918225,
+      "total_duration": 0.21824407577514648,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -1861,7 +1993,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "paid",
-        "final_reply": "Refunded ₹2,400.00. Receipt bfb690019ff849b79a1f91450211465c.",
+        "final_reply": "Refunded ₹2,400.00. Receipt 707ca70429214dab9bc78092f42584e0.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
         "quoted": 240000,
         "rule": "R1/R2",
         "case_open": false,
@@ -1879,6 +2013,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -2010,8 +2154,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.22933225900032994,
-      "total_duration": 0.22978425025939941,
+      "task_duration": 0.27836903399929724,
+      "total_duration": 0.2789943218231201,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,
@@ -2029,7 +2173,9 @@
         "first_status": "clarify",
         "confirmation": true,
         "final_status": "review",
-        "final_reply": "Payment unconfirmed. A person must review it. Support case c552e59bb8a99ee4 is open.",
+        "final_reply": "Payment unconfirmed. A person must review it. Support case 8775cf51d2998924 is open.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
         "quoted": 240000,
         "rule": "R1/R2",
         "case_open": true,
@@ -2047,6 +2193,16 @@
       "scores": {},
       "labels": {},
       "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
         "suggestion_exact": {
           "name": "suggestion_exact",
           "value": true,
@@ -2178,8 +2334,8 @@
           "evaluator_version": null
         }
       },
-      "task_duration": 0.23959668099996634,
-      "total_duration": 0.24009966850280762,
+      "task_duration": 0.2613846920003198,
+      "total_duration": 0.26189208030700684,
       "source_case_name": null,
       "trace_id": null,
       "span_id": null,

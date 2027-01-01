@@ -10,10 +10,12 @@ from uuid import uuid4
 from app import create_app
 from refunds.intent import suggest
 from tests.accounts import login
+from tests.model_stub import simulated_policy
 
 
 class ChatTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(simulated_policy())
         self.enterContext(
             patch.dict(
                 "os.environ",

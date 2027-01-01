@@ -1,6 +1,6 @@
 # Tamarind Home · local refund agent
 
-With Python 3.12, venv and GNU Make, run **`make run`** from the repository root. The first run downloads the pinned dependencies. Open http://127.0.0.1:5000 in a local browser. Stop with Ctrl+C. The default guided chat works offline after setup.
+With Python 3.12, venv and GNU Make, run **`make run`** from the repository root. The first run downloads the pinned dependencies. Open http://127.0.0.1:5000 in a local browser. Stop with Ctrl+C. **A model key is required for new refund quotes.** Without one, the app still opens, but routes eligibility requests to support.
 
 On Windows CMD, activate your virtual environment, run `python -m pip install -r requirements.txt`, then `python app.py`.
 
@@ -30,9 +30,9 @@ For a reproducible lost receipt, start with `DEMO_FAULTS=after make run` and con
 
 ## LLM-assisted refund conversations
 
-Try Karthik's **New chat** with “My lamp TH-1003 arrived shattered.” The classifier suggests **Arrived damaged**. Confirm the reason to see ₹3,349 including shipping. Only **Confirm refund** with a valid quote can request payment. Bare order IDs, explicit choices and known phrases work offline. With no provider, invalid output, timeout or an ambiguous report, chat offers guided choices. In the trace, a null suggestion means unavailable or invalid. The string `unknown` is a valid model abstention.
+With a provider configured, try Karthik's **New chat** with “My lamp TH-1003 arrived shattered.” The classifier suggests **Arrived damaged**. Confirm the reason to see ₹3,349 including shipping. Only **Confirm refund** with a valid quote can request payment. If reason classification fails, chat offers guided choices. Even an exact button selection requires a separate eligibility verdict. In the trace, a null suggestion means unavailable or invalid. The string `unknown` is a valid model abstention.
 
-Set keys in your process environment through your local secret manager. Never commit them. No .env loader is used. With an enabled provider, the current synthetic free-text message, including any typed order ID, leaves your machine. The adapter excludes checkout notes, account records, order totals and chat history. The optional judge receives the evaluated output including the synthetic reply.
+Set keys in your process environment through your local secret manager. Never commit them. No .env loader is used. With an enabled provider, the current synthetic free-text message, including any typed order ID, leaves your machine. The eligibility call sends the written policy, delivery status and age, sale flag, confirmed reason, item price paid, applicable shipping and proposed and cumulative refund amounts in paise. It excludes checkout notes, names, account records and chat history. The optional judge receives the evaluated output including the synthetic reply.
 
 | Environment variable | Use |
 |---|---|
@@ -71,4 +71,10 @@ python -m evals.run_eval --simulate --prompt-version reason-2 --baseline evals/r
 - `make eval` compares two versions over isolated HTTP conversations, then checks 10,000 seeded provider calls. The deliberately flawed version tests approval before shipping. The command fails on unexpected differences, candidate failures or a missed mutation. [Recorded results](comparison.txt) show amounts in paise. No live model is graded.
 - [Development phases](DEVELOPMENT.md) · [Policy assumptions](research.md#assumptions) · [Original plan](plan.md) · [Session register](chat/README.md)
 
-The seven written rules are translated into Python in refunds/policy.py. Changing the Markdown alone does not change behavior. Update independent expectations and rerun both commands. Keep the evaluator's mutation isolated from the running application.
+## Eligibility and payment
+
+The eligibility model reads refund-policy.md for each assessment using prompt eligibility-1. Only quote_standard or quote_exception can produce a quote. Refusal codes select a customer explanation. Unknown, malformed, unavailable or contradictory results go to support. The audit trace records the verdict, prompt, model and snapshot. No free-form model reply or model-supplied amount reaches the payment provider.
+
+Python can veto a verdict. It checks ownership and prior claims, validates delivery, final-sale restrictions and windows, computes paise from trusted records and enforces approval limits. Numeric windows and the INR cap are read from the current document in its existing format. Changes in policy structure or meaning require reviewing the validators and tests. Confirmation checks the server-held assessment against the current order, policy and prior claims under the reservation lock. A stale quote cannot dispatch. Previously reserved payments can still reconcile.
+
+Offline tests use a synthetic policy model in tests/model_stub.py. This stub is never loaded by the web app. Live evals use the configured provider for both intent and eligibility. The reason prompt comparison holds the eligibility prompt fixed.

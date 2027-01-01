@@ -15,6 +15,7 @@ from app import create_app
 from refunds.payments import Provider
 from refunds.policy import SEED, decide
 from tests.accounts import login
+from tests.model_stub import simulated_policy
 
 NORMAL = "I changed my mind"
 BROKEN = "It arrived broken"
@@ -227,7 +228,7 @@ def check_faults() -> bool:
 
 def main() -> int:
     print(
-        f"Offline HTTP • orders {sha256(SEED.read_bytes()).hexdigest()[:12]} • scripted faults"
+        f"Offline HTTP • simulated policy model • orders {sha256(SEED.read_bytes()).hexdigest()[:12]} • scripted faults"
     )
     print(
         f"{'Scenario':22} {'Before shipping':18} {'Candidate':18} Checks (posted paise)"
@@ -238,7 +239,7 @@ def main() -> int:
         for i, mode in enumerate(
             [patch("refunds.payments.decide", before_shipping), nullcontext()]
         ):
-            with TemporaryDirectory() as folder, mode:
+            with TemporaryDirectory() as folder, mode, simulated_policy():
                 result, issues = exercise(Path(folder), case)
             results.append(result)
             if issues:

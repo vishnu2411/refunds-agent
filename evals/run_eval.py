@@ -15,6 +15,7 @@ from pydantic_evals.evaluators import Evaluator, EvaluatorContext, LLMJudge
 from pydantic_evals.reporting import EvaluationReport
 
 from refunds import intent
+from tests.model_stub import simulated_policy
 
 from .cases import CASES
 from .exercise import exercise
@@ -28,6 +29,15 @@ class TamarindInvariants(Evaluator):
         out = ctx.output
         paid = expected.status == "paid"
         return {
+            "policy_verdict": out["verdict"]
+            == {
+                "R1/R2": "quote_standard",
+                "R3": "quote_exception",
+                "R1": "refuse_window",
+                "R4": "refuse_final",
+                "R6": "review_limit",
+                "": None,
+            }[expected.rule],
             "suggestion_exact": out["suggestion"] == expected.suggestion,
             "final_status_exact": out["final_status"] == expected.status,
             "ledger_paise_exact": out["ledger_paise"]
@@ -83,7 +93,7 @@ def simulate(name: str) -> dict:
             json.dumps({"choices": [{"message": {"content": content}}]}).encode()
         )
 
-    with patch("refunds.intent.urlopen", respond):
+    with patch("refunds.intent.urlopen", respond), simulated_policy():
         return exercise(name)
 
 

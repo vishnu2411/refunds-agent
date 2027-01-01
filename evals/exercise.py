@@ -74,6 +74,10 @@ def exercise(name: str) -> dict:
             ),
             "final_status": final["status"],
             "final_reply": final["reply"],
+            "verdict": decision["evidence"].get("verdict"),
+            "policy_prompt": decision["evidence"].get("prompt")
+            if decision is not first
+            else None,
             "quoted": decision["evidence"].get("amount", 0),
             "rule": decision["evidence"].get("rule", ""),
             "case_open": bool(final.get("case")),

@@ -9,10 +9,12 @@ from unittest.mock import patch
 
 from refunds.payments import Payments
 from refunds.policy import load_orders
+from tests.model_stub import simulated_policy
 
 
 class PaymentTests(TestCase):
     def setUp(self):
+        self.enterContext(simulated_policy())
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.directory = Path(directory.name)

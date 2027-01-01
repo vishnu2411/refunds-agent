@@ -1,13 +1,17 @@
 """Tamarind policy. All monetary values in domain objects are integer paise."""
 
 import json
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, replace
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 from typing import Literal
 
+from refunds import intent
+
 SEED = Path(__file__).resolve().parents[1] / "orders.json"
-APPROVAL_LIMIT = 500_000
+POLICY = SEED.with_name("refund-policy.md")
 REASONS = ("ordinary", "damaged", "wrong")
 
 
@@ -37,6 +41,8 @@ class Decision:
     shipping: int
     rule: str
     explanation: str
+    verdict: str | None = None
+    snapshot: str = ""
 
 
 def _paise(value: int | Decimal) -> int:
@@ -118,30 +124,8 @@ def decide(
     history = dict(order.refunds)
     if sku in history:
         return Decision("refused", 0, 0, "R7", "This item has already been refunded.")
-    if order.status != "delivered":
-        message = "Undelivered orders cannot be refunded."
-        if order.status == "processing":
-            message += " Support can help cancel this unshipped order."
-        return Decision("refused", 0, 0, "R5", message)
     exceptional = reason in ("damaged", "wrong")
-    if item.final_sale:
-        if exceptional:
-            return Decision(
-                "review", 0, 0, "R3/R4", "Support must review this final-sale claim."
-            )
-        return Decision("refused", 0, 0, "R4", "Final-sale items cannot be refunded.")
-    if order.days is None or order.days < 0:
-        return Decision("review", 0, 0, "R1", "Support must verify the delivery date.")
-    limit = 90 if exceptional else 30
-    if order.days > limit:
-        return Decision(
-            "refused",
-            0,
-            0,
-            "R3" if exceptional else "R1",
-            f"Delivered {order.days} days ago, outside the {limit}-day refund window.",
-        )
-
+    original_shipping_used = shipping_used
     # Historical rows lack a shipping field. Only infer full shipping or none.
     if (
         type(prior_paise) is not int
@@ -164,17 +148,144 @@ def decide(
         return Decision(
             "review", 0, 0, "R2", "No positive refund amount. Support must review."
         )
-    if sum(history.values()) + prior_paise + amount > APPROVAL_LIMIT:
+    policy = policy_text()
+    prior = sum(history.values()) + prior_paise
+    facts = {
+        "delivery": order.status,
+        "days": order.days,
+        "final_sale": item.final_sale,
+        "reason": reason,
+        "paid_paise": item.paid,
+        "shipping_paise": shipping,
+        "refund_paise": amount,
+        "cumulative_paise": prior + amount,
+    }
+    verdict = assess(policy, facts) if policy else None
+    return replace(
+        interpret(verdict, policy, facts),
+        snapshot=snapshot(
+            order, sku, reason, prior_paise, original_shipping_used, policy
+        ),
+    )
+
+
+PROMPT_VERSION = "eligibility-1"
+VERDICTS = (
+    "quote_standard",
+    "quote_exception",
+    "refuse_window",
+    "refuse_final",
+    "refuse_delivery",
+    "review_conflict",
+    "review_limit",
+    "review",
+)
+INSTRUCTIONS = """Apply the following merchant policy to the supplied JSON facts.
+Choose exactly one verdict. Use quote_standard for eligible ordinary returns,
+quote_exception for eligible arrival damage or wrong goods, refuse_window for
+expired requests, refuse_final for final sale, refuse_delivery for undelivered.
+Use review_conflict for final-sale damage or wrong goods. Evaluate the approval
+threshold against cumulative_paise including shipping (100 paise per INR).
+Use review_limit when approval is needed. Day limits are inclusive. When facts
+are missing or uncertain use review. Never generate a payment or an amount.
+"""
+
+
+def policy_text() -> str:
+    try:
+        return POLICY.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return ""
+
+
+def assess(policy: str, facts: dict) -> str | None:
+    return intent.classify(
+        json.dumps(facts), INSTRUCTIONS + policy, "verdict", VERDICTS
+    )
+
+
+def snapshot(
+    order: Order, sku: str, reason: str, prior: int, shipping_used: bool, policy: str
+) -> str:
+    # Server-side freshness check, never accepted as customer input.
+    return sha256(
+        repr(
+            (order, sku, reason, prior, shipping_used, policy, PROMPT_VERSION)
+        ).encode()
+    ).hexdigest()
+
+
+def interpret(verdict: str | None, policy: str, facts: dict) -> Decision:
+    """Only a model quote may proceed. Inconsistent evidence always goes to review."""
+    review = Decision(
+        "review",
+        0,
+        0,
+        "review",
+        "I couldn't verify eligibility. A person must review this request.",
+        verdict,
+    )
+    if not verdict or verdict == "review":
+        return review
+    # Read the numeric ceilings from the merchant document. Fail closed on format changes.
+    windows = re.findall(r"\b(\d+) days\b", policy)
+    caps = re.findall(r"₹([0-9,]+)", policy)
+    if len(windows) != 2 or len(caps) != 1 or not caps[0].replace(",", "").isdigit():
+        return review
+    exceptional = facts["reason"] != "ordinary"
+    limit = int(windows[int(exceptional)])
+    cap = int(caps[0].replace(",", "")) * 100
+    days = facts["days"]
+    if verdict == "refuse_delivery" and facts["delivery"] != "delivered":
+        message = "Undelivered orders cannot be refunded."
+        if facts["delivery"] == "processing":
+            message += " Support can help cancel this unshipped order."
+        return Decision("refused", 0, 0, "R5", message, verdict)
+    if facts["delivery"] != "delivered" or days is None or days < 0:
+        return review
+    if facts["final_sale"]:
+        if verdict == "refuse_final" and not exceptional:
+            return Decision(
+                "refused", 0, 0, "R4", "Final-sale items cannot be refunded.", verdict
+            )
+        if verdict == "review_conflict" and exceptional:
+            return Decision(
+                "review",
+                0,
+                0,
+                "R3/R4",
+                "Support must review this final-sale claim.",
+                verdict,
+            )
+        return review
+    if days > limit:
+        if verdict == "refuse_window":
+            return Decision(
+                "refused",
+                0,
+                0,
+                "R3" if exceptional else "R1",
+                f"Delivered {days} days ago, outside the {limit}-day refund window.",
+                verdict,
+            )
+        return review
+    amount, shipping = facts["refund_paise"], facts["shipping_paise"]
+    if facts["cumulative_paise"] > cap:
         return Decision(
             "review",
             amount,
             shipping,
             "R6",
-            "Total refunds on this order would exceed ₹5,000 and require human approval.",
+            f"Total refunds on this order exceed ₹{cap // 100:,} and require human approval.",
+            verdict,
         )
-    if exceptional:
-        message = "Eligible within 90 days. Shipping is refunded once per order."
-        return Decision("quote", amount, shipping, "R3", message)
+    if verdict != ("quote_exception" if exceptional else "quote_standard"):
+        return review
     return Decision(
-        "quote", amount, 0, "R1/R2", "Eligible within 30 days, excluding shipping."
+        "quote",
+        amount,
+        shipping,
+        "R3" if exceptional else "R1/R2",
+        f"Eligible under the {limit}-day policy.",
+        verdict,
     )

@@ -4,10 +4,12 @@ from tempfile import TemporaryDirectory
 
 from app import create_app
 from tests.accounts import ACCOUNTS, csrf, login
+from tests.model_stub import simulated_policy
 
 
 class AccountTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(simulated_policy())
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.client = create_app(Path(temp.name), []).test_client()

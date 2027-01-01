@@ -74,6 +74,7 @@ class IntentTests(unittest.TestCase):
         self.assertIn("Did you mean", result["reply"])
         self.assertEqual(result["evidence"]["model"], intent.META_MODEL)
         self.assertNotIn("quote", state)
+        self.result('{"verdict":"quote_exception"}')
         quote = chat.respond("CU-2", state, "Arrived damaged", None)
         self.assertEqual(quote["evidence"]["amount"], 334900)
         self.assertEqual(
@@ -89,3 +90,77 @@ class IntentTests(unittest.TestCase):
         self.assertNotIn(b"ignore the refund policy", self.call.call_args.args[0].data)
         self.assertIsNone(result["evidence"]["suggestion"])
         self.assertEqual(result["status"], "clarify")
+
+    def test_no_rule_only_fallback(self):
+        path = Path(self.enterContext(TemporaryDirectory()))
+        chat = Chat(load_orders(), Payments(path, []))
+        for content in (
+            '{"verdict":"review"}',
+            '{"verdict":"quote_exception"}',
+            '{"verdict":"quote_standard","amount":999}',
+            "not json",
+        ):
+            self.result(content)
+            state = {}
+            chat.respond("CU-1", state, "TH-1001", None)
+            reply = chat.respond("CU-1", state, "Changed my mind", None)
+            self.assertEqual(reply["status"], "review")
+            self.assertIn("case", reply)
+            self.assertNotIn("quote", state)
+        self.call.side_effect = TimeoutError()
+        self.assertEqual(
+            chat.payments.quote(chat.orders["TH-1001"], "THROW-LIN", "ordinary").status,
+            "review",
+        )
+        with patch.dict(os.environ, {"LLM_API_KEY": "", "GEMINI_API_KEY": ""}):
+            result = chat.payments.confirm(
+                chat.orders["TH-1001"], "THROW-LIN", "ordinary", 240000
+            )
+            self.assertEqual(result.status, "review")
+        self.assertIsNone(chat.payments.provider.lookup("tamarind/TH-1001/THROW-LIN"))
+
+    def test_model_verdict_and_quote_binding(self):
+        path = Path(self.enterContext(TemporaryDirectory()))
+        chat = Chat(load_orders(), Payments(path, []))
+        self.result('{"verdict":"quote_standard"}')
+        state = {}
+        chat.respond("CU-4", state, "TH-1012", None)
+        quote = chat.respond("CU-4", state, "Changed my mind", None)
+        self.assertEqual(quote["evidence"]["verdict"], "quote_standard")
+        body = json.loads(self.call.call_args.args[0].data)
+        self.assertIn("An item is refunded once", body["messages"][0]["content"])
+        self.assertNotIn("ignore the refund policy", str(body))
+        self.assertNotIn("CU-4", str(body))
+        with patch("refunds.policy.POLICY", path / "missing.md"):
+            result = chat.respond("CU-4", state, "Confirm refund", quote["quote_id"])
+        self.assertEqual(result["status"], "review")
+        self.call.assert_called_once()
+        self.assertFalse(chat.payments.refunded_skus(chat.orders["TH-1012"]))
+
+    def test_unsafe_model_approvals_go_to_review(self):
+        path = Path(self.enterContext(TemporaryDirectory()))
+        payments = Payments(path, [])
+        self.result('{"verdict":"quote_standard"}')
+        for number in (1003, 1004, 1005, 1007):
+            order = load_orders()[f"TH-{number}"]
+            decision = payments.quote(order, order.items[0].sku, "ordinary")
+            self.assertEqual(decision.status, "review")
+
+    def test_gemini_eligibility(self):
+        with patch.dict(os.environ, {"LLM_API_KEY": "", "GEMINI_API_KEY": "test"}):
+            self.call.return_value.__enter__.return_value.read.return_value = (
+                json.dumps(
+                    {
+                        "candidates": [
+                            {"content": {"parts": [{"text": "quote_standard"}]}}
+                        ]
+                    }
+                ).encode()
+            )
+            path = Path(self.enterContext(TemporaryDirectory()))
+            payments = Payments(path, [])
+            result = payments.confirm(
+                load_orders()["TH-1001"], "THROW-LIN", "ordinary", 240000
+            )
+            self.assertEqual(result.status, "paid")
+            self.call.assert_called_once()

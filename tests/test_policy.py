@@ -7,11 +7,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from refunds.policy import SEED, decide, load_orders
+from tests.model_stub import simulated_policy
 
 
 class PolicyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.enterClassContext(simulated_policy())
         cls.orders = load_orders()
 
     def test_owned_lines(self):

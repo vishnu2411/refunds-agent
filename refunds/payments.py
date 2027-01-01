@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
 
-from refunds.policy import Decision, Order, decide
+from refunds.policy import Decision, Order, decide, policy_text, snapshot
 
 
 @dataclass(frozen=True)
@@ -111,7 +111,9 @@ def _event(db: sqlite3.Connection, key: str, event: str) -> None:
     db.execute("INSERT INTO events(key, event) VALUES (?, ?)", (key, event))
 
 
-def _decision(db: sqlite3.Connection, order: Order, sku: str, reason: str) -> Decision:
+def _history(
+    db: sqlite3.Connection, order: Order, sku: str
+) -> Decision | tuple[int, bool]:
     rows = db.execute("SELECT * FROM claims WHERE order_id=?", (order.id,)).fetchall()
     for row in rows:
         if row["sku"] == sku and row["status"] == "paid":
@@ -120,13 +122,7 @@ def _decision(db: sqlite3.Connection, order: Order, sku: str, reason: str) -> De
             return Decision(
                 "review", 0, 0, "R7", "A refund on this order is unconfirmed."
             )
-    return decide(
-        order,
-        sku,
-        reason,
-        prior_paise=sum(row["amount"] for row in rows),
-        shipping_used=any(row["shipping"] for row in rows),
-    )
+    return sum(row["amount"] for row in rows), any(row["shipping"] for row in rows)
 
 
 class Payments:
@@ -151,11 +147,21 @@ class Payments:
 
     def quote(self, order: Order, sku: str, reason: str) -> Decision:
         with _transaction(self.path) as db:
-            return _decision(db, order, sku, reason)
+            history = _history(db, order, sku)
+        if isinstance(history, Decision):
+            return history
+        return decide(order, sku, reason, *history)
 
     def confirm(
-        self, order: Order, sku: str, reason: str, expected_amount: int
+        self,
+        order: Order,
+        sku: str,
+        reason: str,
+        expected_amount: int,
+        *,
+        assessment: Decision | None = None,
     ) -> Result:
+        quote = assessment or self.quote(order, sku, reason)
         key = f"tamarind/{order.id}/{sku}"
         with _transaction(self.path) as db:
             existing = db.execute("SELECT * FROM claims WHERE key=?", (key,)).fetchone()
@@ -168,9 +174,22 @@ class Payments:
                         "stale", 0, "The request has changed. Check again.", key
                     )
             else:
-                quote = _decision(db, order, sku, reason)
                 if quote.status != "quote":
                     return Result(quote.status, quote.amount, quote.explanation, key)
+                history = _history(db, order, sku)
+                if isinstance(history, Decision):
+                    return Result(
+                        history.status, history.amount, history.explanation, key
+                    )
+                if not quote.snapshot or quote.snapshot != snapshot(
+                    order, sku, reason, *history, policy_text()
+                ):
+                    return Result(
+                        "stale",
+                        0,
+                        "Order or policy changed. Please request a new quote.",
+                        key,
+                    )
                 if quote.amount != expected_amount:
                     return Result(
                         "stale", 0, "The amount changed. Please confirm again.", key

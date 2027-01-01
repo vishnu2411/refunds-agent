@@ -47,7 +47,9 @@ class _NoRedirect(HTTPRedirectHandler):
 urlopen = build_opener(_NoRedirect).open
 
 
-def _compatible(text: str, prompt: str, key: str) -> Request:
+def _compatible(
+    text: str, prompt: str, key: str, field: str, labels: tuple[str, ...]
+) -> Request:
     base = os.getenv("LLM_BASE_URL", DEFAULT_URL).rstrip("/")
     url = urlsplit(base)
     if (
@@ -66,8 +68,8 @@ def _compatible(text: str, prompt: str, key: str) -> Request:
         raise ValueError("Use HTTPS or a local endpoint")
     schema = {
         "type": "object",
-        "properties": {"reason": {"type": "string", "enum": list(LABELS)}},
-        "required": ["reason"],
+        "properties": {field: {"type": "string", "enum": list(labels)}},
+        "required": [field],
         "additionalProperties": False,
     }
     body = {
@@ -78,7 +80,11 @@ def _compatible(text: str, prompt: str, key: str) -> Request:
         ],
         "response_format": {
             "type": "json_schema",
-            "json_schema": {"name": "refund_reason", "strict": True, "schema": schema},
+            "json_schema": {
+                "name": "refund_" + field,
+                "strict": True,
+                "schema": schema,
+            },
         },
     }
     if effort := os.getenv("LLM_REASONING_EFFORT"):
@@ -90,13 +96,13 @@ def _compatible(text: str, prompt: str, key: str) -> Request:
     )
 
 
-def _gemini(text: str, prompt: str, key: str) -> Request:
+def _gemini(text: str, prompt: str, key: str, labels: tuple[str, ...]) -> Request:
     body = {
         "systemInstruction": {"parts": [{"text": prompt}]},
         "contents": [{"parts": [{"text": text}]}],
         "generationConfig": {
             "responseMimeType": "text/x.enum",
-            "responseSchema": {"type": "STRING", "enum": list(LABELS)},
+            "responseSchema": {"type": "STRING", "enum": list(labels)},
         },
     }
     return Request(
@@ -114,15 +120,19 @@ def _unique(pairs):
 
 
 def suggest(text: str) -> str | None:
+    prompt = PROMPTS.get(active_prompt_version())
+    return classify(text, prompt, "reason", LABELS) if prompt else None
+
+
+def classify(text: str, prompt: str, field: str, labels: tuple[str, ...]) -> str | None:
     """Unknown is a valid classification. None signals no usable provider response."""
     key = os.getenv("LLM_API_KEY")
     gemini = os.getenv("GEMINI_API_KEY")
     if not (key or gemini):
         return None
     try:
-        prompt = PROMPTS[active_prompt_version()]
         if key:
-            request = _compatible(text, prompt, key)
+            request = _compatible(text, prompt, key, field, labels)
             # Never forward bearer credentials across redirects.
             with urlopen(request, timeout=5) as response:
                 payload = json.loads(response.read(65536), object_pairs_hook=_unique)
@@ -132,14 +142,14 @@ def suggest(text: str) -> str | None:
             ):
                 return None
             result = json.loads(choice["message"]["content"], object_pairs_hook=_unique)
-            if not isinstance(result, dict) or set(result) != {"reason"}:
+            if not isinstance(result, dict) or set(result) != {field}:
                 return None
-            value = result["reason"]
+            value = result[field]
         else:
-            with urlopen(_gemini(text, prompt, gemini), timeout=3) as response:
+            with urlopen(_gemini(text, prompt, gemini, labels), timeout=3) as response:
                 payload = json.loads(response.read(65536))
             value = payload["candidates"][0]["content"]["parts"][0]["text"]
-        return value if value in LABELS else None
+        return value if value in labels else None
     except (
         OSError,
         HTTPException,

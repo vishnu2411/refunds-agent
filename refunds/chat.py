@@ -3,11 +3,11 @@
 import re
 import secrets
 import time
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 
 from refunds import intent
 from refunds.payments import Payments
-from refunds.policy import Item, Order
+from refunds.policy import PROMPT_VERSION, Decision, Item, Order
 
 REASONS = {
     "Changed my mind": "ordinary",
@@ -91,7 +91,12 @@ class Turn:
         return self.answer("clarify", prompt, [*choices, SUPPORT])
 
     def confirm(self, quote: dict | None, token: str | None) -> dict:
-        if not quote or token != quote["id"] or time.time() >= quote["expires"]:
+        if (
+            not quote
+            or not quote.get("assessment")
+            or token != quote["id"]
+            or time.time() >= quote["expires"]
+        ):
             return self.answer(
                 "stale",
                 "That quote is no longer valid. Please choose a reason again.",
@@ -103,7 +108,11 @@ class Turn:
             return self.answer("refused", "I couldn't find that order.")
         self.evidence.update(self.state, quote=quote)
         result = self.chat.payments.confirm(
-            order, self.state["sku"], quote["reason"], quote["amount"]
+            order,
+            self.state["sku"],
+            quote["reason"],
+            quote["amount"],
+            assessment=Decision(**quote["assessment"]),
         )
         self.evidence.update(key=result.key, amount=result.amount)
         self.state.clear()
@@ -193,6 +202,10 @@ class Turn:
             amount=decision.amount,
             shipping=decision.shipping,
             explanation=decision.explanation,
+            model=intent.active_model(),
+            prompt=PROMPT_VERSION,
+            verdict=decision.verdict,
+            snapshot=decision.snapshot,
         )
         if decision.status == "review":
             return self.handoff(
@@ -213,6 +226,7 @@ class Turn:
             "amount": decision.amount,
             "reason": reason,
             "expires": time.time() + 300,
+            "assessment": asdict(decision),
         }
         label = next(k for k, v in REASONS.items() if v == reason)
         summary = (
