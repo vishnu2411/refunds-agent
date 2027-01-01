@@ -28,7 +28,42 @@ For a reproducible lost receipt, start with `DEMO_FAULTS=after make run` and con
 
 **Operator view.** Run `.venv/bin/python trace.py` to list support cases. The local queue records requests for human attention. It sends no messages and grants no approvals. Chat, claims and fake provider ledgers live under ignored `instance/`. Keep all three together. Only use fictional inputs. This is local demo authentication. Production would require private credentials, HTTPS, session expiry and login throttling.
 
-**Language.** Use an order ID, then select or type a reason. The confirmation button binds the current quote for five minutes. Optional GEMINI_API_KEY enables Gemini to suggest a choice from an unrecognized synthetic reason message. That text leaves the local machine when enabled. The model cannot issue a refund. Without a key or on error the page offers guided options.
+## LLM-assisted refund conversations
+
+Try Karthik's **New chat** with “My lamp TH-1003 arrived shattered.” The classifier suggests **Arrived damaged**. Confirm the reason to see ₹3,349 including shipping. Only **Confirm refund** with a valid quote can request payment. Bare order IDs, explicit choices and known phrases work offline. With no provider, invalid output, timeout or an ambiguous report, chat offers guided choices. In the trace, a null suggestion means unavailable or invalid. The string `unknown` is a valid model abstention.
+
+Set keys in your process environment through your local secret manager. Never commit them. No .env loader is used. With an enabled provider, the current synthetic free-text message, including any typed order ID, leaves your machine. The adapter excludes checkout notes, account records, order totals and chat history. The optional judge receives the evaluated output including the synthetic reply.
+
+| Environment variable | Use |
+|---|---|
+| LLM_API_KEY | Enables OpenAI-compatible chat completions. Takes precedence over Gemini. |
+| LLM_BASE_URL | Trusted HTTPS API root, default https://api.meta.ai/v1. Loopback HTTP is permitted for local testing. |
+| LLM_MODEL | Compatible model supporting strict JSON schema, default muse-ember-1.1 |
+| LLM_REASONING_EFFORT | Optional. Omit unless supported by the endpoint. |
+| LLM_PROMPT_VERSION | reason-2 by default. reason-1 is the original prompt. |
+| GEMINI_API_KEY | Native Gemini 2.5 Flash with enum responses when LLM_API_KEY is absent. |
+
+Restart `python app.py` after configuration. The Meta endpoint and model names come from the project plan. Verify availability with your provider. The app still serializes chat turns in one process, so a slow model may delay other shoppers.
+
+### Compare prompts and models
+
+With the virtual environment activated, install the optional evaluation packages once. The following commands work in Windows CMD with LLM_API_KEY configured. Running the judge additionally requires Google credentials (GOOGLE_API_KEY or GEMINI_API_KEY). Live runs may incur charges.
+
+```cmd
+python -m pip install -r requirements-eval.txt
+python -m evals.run_eval --prompt-version reason-1 --model muse-ember-1.1
+python -m evals.run_eval --prompt-version reason-2 --model muse-ember-1.1 --baseline evals/reports/reason-1_muse-ember-1.1.json
+python -m evals.run_eval --prompt-version reason-2 --model muse-spark-1.3 --baseline evals/reports/reason-2_muse-ember-1.1.json --with-judge
+```
+
+With Gemini only, omit --model. With Make, pass the same arguments through `make eval-llm ARGS="--prompt-version reason-2"`. Each run authenticates 13 independent Flask clients and checks stored turns, dispatch counts, receipts and integer paise. Reports in evals/reports are replaced for the same prompt/model pair. A failed scenario returns nonzero after writing the report. Review changes before accepting a baseline.
+
+To test the harness without keys, run these separately. The first intentionally exits 1 because a simulator injects a negation error. The second should pass. [Synthetic diff](evals/reports/simulated-diff.txt) demonstrates regression detection only. No live model scores are claimed.
+
+```cmd
+python -m evals.run_eval --simulate --prompt-version reason-1
+python -m evals.run_eval --simulate --prompt-version reason-2 --baseline evals/reports/reason-1_simulated.json
+```
 
 ## Development checks
 

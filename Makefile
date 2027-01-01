@@ -14,3 +14,11 @@ check: .venv/ready
 	$(PY) -m coverage report --include='refunds/*,app.py'
 eval: .venv/ready
 	$(PY) evaluate.py
+
+.PHONY: eval-llm
+.venv/evals-ready: .venv/ready requirements-eval.txt
+	$(PY) -m pip install -q -r requirements-eval.txt
+	touch $@
+
+eval-llm: .venv/evals-ready
+	$(PY) -m evals.run_eval $(ARGS)

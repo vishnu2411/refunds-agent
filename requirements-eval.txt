@@ -1,0 +1,2 @@
+pydantic-evals==1.107.12
+pydantic-ai-slim[google]==1.107.12

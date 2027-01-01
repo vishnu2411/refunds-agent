@@ -14,6 +14,16 @@ from tests.accounts import login
 
 class ChatTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(
+            patch.dict(
+                "os.environ",
+                {
+                    "LLM_API_KEY": "",
+                    "GEMINI_API_KEY": "",
+                    "LLM_PROMPT_VERSION": "reason-2",
+                },
+            )
+        )
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.path = Path(temp.name)
