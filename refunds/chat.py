@@ -152,6 +152,13 @@ class Turn:
             return self.ask("Which item would you like to return?", items)
         item = next(i for i in order.items if i.sku == self.state["sku"])
         self.evidence.update(sku=item.sku, paid=item.paid, final_sale=item.final_sale)
+        if item.sku in self.chat.payments.refunded_skus(order):
+            self.evidence.update(rule="R7", amount=0, already_refunded=True)
+            return self.answer(
+                "refused",
+                f"{item.name} was already refunded. Each item can only be refunded once.",
+                [SUPPORT],
+            )
         if text == CHANGE:
             self.state.pop("reason", None)
             self.state["misses"] = 0

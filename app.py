@@ -164,7 +164,8 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
 
     @app.get("/orders/<order_id>")
     def details(order_id):
-        return page("details", order=owned_order(order_id))
+        order = owned_order(order_id)
+        return page("details", order=order, refunded=chat.payments.refunded_skus(order))
 
     @app.post("/orders/<order_id>/refund")
     def refund(order_id):

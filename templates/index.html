@@ -160,15 +160,21 @@
           <div><strong>{{ item.name }}</strong>{% if item.final_sale %} · Final sale{% endif %}
             <p>{{ item.paid|money }}</p>
           </div>
+          {% if item.sku in refunded %}
+          <strong>Already refunded</strong>
+          {% else %}
           <form method="post" action="/orders/{{ order.id }}/refund">
             <input type="hidden" name="csrf" value="{{ csrf }}">
             <input type="hidden" name="sku" value="{{ item.sku }}">
             <button aria-label="Request a refund for {{ item.name }}">Request a refund →</button>
           </form>
+          {% endif %}
         </div>
         {% endfor %}
         <div class="row">Shipping <strong>{{ order.shipping|money }}</strong></div>
+        {% if refunded|length < order.items|length %}
         <p>Requesting a refund opens a chat for that item. No refund is issued yet.</p>
+        {% endif %}
       {% endif %}
       {% endif %}
       <div id="notice" role="status"></div>

@@ -140,7 +140,13 @@ def exercise(folder: Path, case: Case) -> tuple[str, list[str]]:
     if case.item:
         result = send(case.item)
     if case.reason:
-        result = send(case.reason)
+        if case.rule == "R7":
+            if result["status"] != "refused" or result["choices"] != [
+                "Talk to support"
+            ]:
+                issues.append("asked for reason after refund")
+        else:
+            result = send(case.reason)
         evidence = result["evidence"]
         if (evidence.get("amount"), evidence.get("rule")) != (case.amount, case.rule):
             issues.append("decision")

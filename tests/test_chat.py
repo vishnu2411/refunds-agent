@@ -150,3 +150,29 @@ class ChatTests(unittest.TestCase):
         second = self.send("TH-1001")
         self.assertNotEqual(first["conversation"], second["conversation"])
         self.assertEqual(second["evidence"]["owner"], "CU-1")
+
+    def test_planter_refund_skips_reason_on_repeat(self):
+        self.send("TH-1002")
+        quote = self.send("ordinary")
+        self.assertEqual(
+            self.send("Confirm refund", quote["quote_id"])["status"], "paid"
+        )
+        page = self.client.get("/orders/TH-1002").text
+        self.assertIn("Already refunded", page)
+        self.assertNotIn("Request a refund for", page)
+        self.assertIn("Request a refund for", self.client.get("/orders/TH-1001").text)
+        repeat = self.send("TH-1002")
+        self.assertEqual(repeat["choices"], ["Talk to support"])
+        self.assertEqual(repeat["evidence"]["rule"], "R7")
+        self.assertIn("Ceramic Planter was already refunded", repeat["reply"])
+
+    def test_imported_refund_skips_reason_even_on_direct_post(self):
+        self.open_demo("CU-3")
+        response = self.client.post(
+            "/orders/TH-1006/refund",
+            headers=self.auth,
+            data={"sku": "CUSH-SET", "csrf": self.auth["X-CSRF-Token"]},
+            follow_redirects=True,
+        )
+        self.assertIn("Cushion Set was already refunded", response.text)
+        self.assertNotIn("Changed my mind", response.text)

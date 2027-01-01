@@ -140,6 +140,15 @@ class Payments:
         with closing(sqlite3.connect(self.path)) as db:
             db.executescript(_SCHEMA)
 
+    def refunded_skus(self, order: Order) -> set[str]:
+        """Include imported refunds and confirmed settlements, never pending claims."""
+        with closing(sqlite3.connect(self.path)) as db:
+            rows = db.execute(
+                "SELECT sku FROM claims WHERE order_id=? AND status='paid'",
+                (order.id,),
+            )
+            return set(dict(order.refunds)).union(sku for (sku,) in rows)
+
     def quote(self, order: Order, sku: str, reason: str) -> Decision:
         with _transaction(self.path) as db:
             return _decision(db, order, sku, reason)
