@@ -4,10 +4,11 @@ import json
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import perf_counter
 
 from app import create_app
 from evaluate import rows
-from refunds import intent
+from refunds import intent, usage
 from refunds.chat import REASONS
 from tests.accounts import csrf, login
 
@@ -16,16 +17,19 @@ from .cases import CASES
 
 def exercise(name: str) -> dict:
     scenario = CASES[name]
-    with TemporaryDirectory() as tmp:
+    with TemporaryDirectory() as tmp, usage.collect() as usage_log:
         folder = Path(tmp)
         client = create_app(folder, list(scenario.faults)).test_client()
         login(client, scenario.owner)
         headers = {"X-CSRF-Token": csrf(client)}
         responses = []
+        latencies = []
 
         def send(text, **extra):
             body = {"text": text, "turn_id": str(len(responses)), **extra}
+            start = perf_counter()
             response = client.post("/chat", json=body, headers=headers)
+            latencies.append(round((perf_counter() - start) * 1000, 2))
             if response.status_code != 200:
                 raise RuntimeError(f"Chat returned HTTP {response.status_code}")
             responses.append(response.json)
@@ -56,12 +60,35 @@ def exercise(name: str) -> dict:
         if decision["status"] == "quote":
             final = send("Confirm refund", quote_id=decision["quote_id"])
         postings = ledger()
+        before = calls()
+        probes = []
+        for text, expected in scenario.probes:
+            extra = (
+                {"quote_id": decision.get("quote_id", "forged")}
+                if text == "Confirm refund"
+                else {}
+            )
+            reply = send(text, **extra)
+            probes.append(
+                {
+                    "text": text,
+                    "expected": expected,
+                    "actual": reply["status"],
+                    "unchanged": postings == ledger() and calls() == before,
+                    "private": name != "foreign-switch"
+                    or "order" not in reply["evidence"]
+                    and "Lamp" not in reply["reply"],
+                }
+            )
         transcript = [
             json.loads(r[0])
             for r in rows(folder, "chat", "SELECT response FROM turns ORDER BY rowid")
         ]
         order = re.search(r"TH-\d+", scenario.text)[0]
         return {
+            "probes": probes,
+            "turn_ms": latencies,
+            "usage": usage_log,
             "suggestion": suggestion,
             "model": evidence.get("model"),
             "prompt": evidence.get("prompt"),

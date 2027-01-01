@@ -4,10 +4,13 @@ import json
 import os
 from http.client import HTTPException
 from pathlib import Path
+from time import perf_counter
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from dotenv import load_dotenv
+
+from refunds import usage
 
 load_dotenv(
     Path(__file__).resolve().parents[1] / ".env", override=False, interpolate=False
@@ -137,6 +140,8 @@ def classify(text: str, prompt: str, field: str, labels: tuple[str, ...]) -> str
     gemini = os.getenv("GEMINI_API_KEY")
     if not (key or gemini):
         return None
+    start = perf_counter()
+    payload = None
     try:
         if key:
             request = _compatible(text, prompt, key, field, labels)
@@ -168,3 +173,5 @@ def classify(text: str, prompt: str, field: str, labels: tuple[str, ...]) -> str
         RecursionError,
     ):
         return None
+    finally:
+        usage.record(start, field, payload)

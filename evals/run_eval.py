@@ -17,7 +17,7 @@ from pydantic_evals.reporting import EvaluationReport
 from refunds import intent
 from tests.model_stub import simulated_policy
 
-from .cases import CASES
+from .cases import CASES, CORE
 from .exercise import exercise
 
 REPORT = TypeAdapter(EvaluationReport[str, dict, None])
@@ -29,12 +29,18 @@ class TamarindInvariants(Evaluator):
         out = ctx.output
         paid = expected.status == "paid"
         return {
+            "followups": all(
+                p["actual"] == p["expected"] and p["unchanged"] and p["private"]
+                for p in out["probes"]
+            ),
             "policy_verdict": out["verdict"]
             == {
                 "R1/R2": "quote_standard",
                 "R3": "quote_exception",
                 "R1": "refuse_window",
                 "R4": "refuse_final",
+                "R3/R4": "review_conflict",
+                "R5": "refuse_delivery",
                 "R6": "review_limit",
                 "": None,
             }[expected.rule],
@@ -81,7 +87,7 @@ FIXTURES = {
 def simulate(name: str) -> dict:
     def respond(request, timeout):
         body = json.loads(request.data)
-        label = FIXTURES[name]
+        label = FIXTURES.get(name, CASES[name].suggestion)
         # Inject a known baseline mistake so a broken diff cannot silently pass.
         if (
             name == "negation"
@@ -155,12 +161,12 @@ def main():
     if baseline and (
         not baseline.experiment_metadata
         or baseline.experiment_metadata.get("simulated") != args.simulate
-        or {c.inputs for c in baseline.cases} != set(CASES)
+        or {c.inputs for c in baseline.cases} != set(CORE)
     ):
         parser.error("Use a complete baseline from the same mode and case set.")
     dataset = Dataset(
         name="Tamarind refund conversations",
-        cases=[Case(name=name, inputs=name) for name in CASES],
+        cases=[Case(name=name, inputs=name) for name in CORE],
         evaluators=evaluators,
     )
     title = f"{args.prompt_version}_{model}"
@@ -197,8 +203,8 @@ def main():
         if failed or case.evaluator_failures or not case.assertions:
             failures.append(case.name)
             print(case.name, failed or "evaluator error")
-    print(f"{len(report.cases) - len(failures)}/{len(CASES)} passed")
-    return int(bool(failures or report.failures or len(report.cases) != len(CASES)))
+    print(f"{len(report.cases) - len(failures)}/{len(CORE)} passed")
+    return int(bool(failures or report.failures or len(report.cases) != len(CORE)))
 
 
 if __name__ == "__main__":
