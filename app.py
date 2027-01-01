@@ -169,9 +169,19 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
     @app.post("/orders/<order_id>/refund")
     def refund(order_id):
         order = owned_order(order_id)
+        sku = request.form.get("sku")
+        if not any(item.sku == sku for item in order.items):
+            abort(400)
         with lock:
             start(order.customer_id)
-            process(g.session, {"text": order.id, "turn_id": secrets.token_hex(16)})
+            process(
+                g.session,
+                {
+                    "text": order.id,
+                    "turn_id": secrets.token_hex(16),
+                    "selected_sku": sku,
+                },
+            )
         return redirect("/support", 303)
 
     @app.get("/support")
@@ -246,7 +256,11 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
                 )
         state = json.loads(session["state"])
         result = chat.respond(
-            session["customer"], state, text.strip(), data.get("quote_id")
+            session["customer"],
+            state,
+            text.strip(),
+            data.get("quote_id"),
+            selected_sku=data.get("selected_sku"),
         )
         result["conversation"] = cid
         with g.db:

@@ -44,8 +44,16 @@ class Chat:
     orders: dict[str, Order]
     payments: Payments
 
-    def respond(self, owner: str, state: dict, text: str, token: str | None) -> dict:
-        return Turn(self, owner, state).respond(text, token)
+    def respond(
+        self,
+        owner: str,
+        state: dict,
+        text: str,
+        token: str | None,
+        *,
+        selected_sku: str | None = None,
+    ) -> dict:
+        return Turn(self, owner, state).respond(text, token, selected_sku)
 
 
 @dataclass
@@ -107,7 +115,7 @@ class Turn:
             return self.handoff(result.explanation)
         return self.answer("refused", result.explanation)
 
-    def respond(self, text: str, token: str | None) -> dict:
+    def respond(self, text: str, token: str | None, selected_sku: str | None) -> dict:
         quote = self.state.pop("quote", None)
         if text in {SUPPORT, "Request cancellation review"}:
             self.evidence["request"] = dict(self.state)
@@ -129,7 +137,11 @@ class Turn:
         order = self.chat.orders[self.state["order"]]
         self.evidence.update(order=order.id, days=order.days, delivery=order.status)
         items = {item.name: item for item in order.items}
-        if len(order.items) == 1:
+        if selected_sku is not None:
+            if not any(item.sku == selected_sku for item in order.items):
+                return self.handoff("Support needs to verify the selected item.")
+            self.state["sku"] = selected_sku
+        elif len(order.items) == 1:
             self.state["sku"] = order.items[0].sku
         elif len(items) != len(order.items):
             return self.handoff("Support needs to identify the exact line.")

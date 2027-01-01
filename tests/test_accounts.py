@@ -48,10 +48,27 @@ class AccountTests(unittest.TestCase):
             self.assertEqual(
                 client.post(url + "/refund", data={"csrf": token}).status_code, 404
             )
-        self.assertIn("Stoneware Dinner Set", client.get("/orders/TH-1009").text)
-        response = client.post(
-            "/orders/TH-1009/refund", data={"csrf": token}, follow_redirects=True
-        )
-        self.assertEqual(response.request.path, "/support")
-        self.assertIn("Which item", response.text)
-        self.assertIn("Clearance Vase", response.text)
+        details = client.get("/orders/TH-1009").text
+        url = "/orders/TH-1009/refund"
+        for invalid in ("", "THROW-LIN"):
+            self.assertEqual(
+                client.post(url, data={"csrf": token, "sku": invalid}).status_code, 400
+            )
+        for sku, name, status in [
+            ("DINE-SET", "Stoneware Dinner Set", "quote"),
+            ("VASE-CLR", "Clearance Vase", "refused"),
+        ]:
+            self.assertIn(f'value="{sku}"', details)
+            response = client.post(
+                url, data={"csrf": csrf(client), "sku": sku}, follow_redirects=True
+            )
+            self.assertEqual(response.request.path, "/support")
+            self.assertNotIn("Which item", response.text)
+            self.assertIn(f"What happened with {name}?", response.text)
+            reply = client.post(
+                "/chat",
+                headers={"X-CSRF-Token": csrf(client)},
+                json={"text": "Changed my mind", "turn_id": "reason"},
+            ).json
+            self.assertEqual(reply["evidence"]["sku"], sku)
+            self.assertEqual(reply["status"], status)

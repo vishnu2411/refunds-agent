@@ -15,7 +15,7 @@ Use these public fictional credentials only in the local demo. The server verifi
 | shabnam@example.com | `Oak!562` |
 | daniel@example.com | `Mirror!741` |
 
-Sign in, open a purchase in **My Orders**, then select **Request a refund**. This starts a fresh chat with the order already selected. For a multi-item order, choose a line. Use **My Orders** to return and **Resume chat** to continue the latest conversation. **Sign out** invalidates the session.
+Sign in, open a purchase in **My Orders**, then select **Request a refund** beside the product. Chat opens with the order and item already selected. Use **My Orders** to return and **Resume chat** to continue the latest conversation. **Sign out** invalidates the session.
 
 | Demo shopper | Select | Try |
 |---|---|---|
