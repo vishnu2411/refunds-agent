@@ -4,3 +4,4 @@ __pycache__/
 .coverage*
 instance/
 .env
+evals/reports/batches/

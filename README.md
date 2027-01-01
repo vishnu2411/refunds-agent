@@ -78,3 +78,20 @@ The eligibility model reads refund-policy.md for each assessment using prompt el
 Python can veto a verdict. It checks ownership and prior claims, validates delivery, final-sale restrictions and windows, computes paise from trusted records and enforces approval limits. Numeric windows and the INR cap are read from the current document in its existing format. Changes in policy structure or meaning require reviewing the validators and tests. Confirmation checks the server-held assessment against the current order, policy and prior claims under the reservation lock. A stale quote cannot dispatch. Previously reserved payments can still reconcile.
 
 Offline tests use a synthetic policy model in tests/model_stub.py. This stub is never loaded by the web app. Live evals use the configured provider for both intent and eligibility. The reason prompt comparison holds the eligibility prompt fixed.
+
+## Extended single-model regression experiment
+
+Keep the original 13-case Step 4 reports. The extended runner creates a separate timestamped directory for each experiment. It tests 59 scenarios including 10 follow-up attacks and pressure sequences, plus paraphrases, negation, post-delivery damage, hypothetical questions, approval boundaries and payment faults. It uses the configured model for both prompts and holds the eligibility prompt fixed.
+
+From an activated Windows CMD environment with the existing Meta key in .env:
+
+```cmd
+python -m pip install -r requirements-eval.txt
+python -m evals.compare
+```
+
+The default runs three trials of each prompt, alternating which goes first. This means **354 conversations** with potentially multiple billable API calls each. Use `--runs 1` for a smaller comparison or `--simulate` for zero external requests. The Make equivalent is `make eval-compare`. Calls run sequentially and use isolated SQLite stores. Simulation injects the baseline negation mistake and uses scripted responses. [Example report](evals/reports/extended-simulated.md).
+
+Optional .env settings `LLM_INPUT_USD_PER_MILLION` and `LLM_OUTPUT_USD_PER_MILLION` take your provider's numeric USD prices. Only supply rates for the selected model. The estimate assumes uniform pricing without cache discounts or tiers. Missing token metadata or prices leave the total cost unavailable. HTTP latency includes each /chat request but excludes login. Model latency measures individual classifier and eligibility calls. Usage collection excludes request bodies, API keys and raw model responses.
+
+Open `evals/reports/batches/<timestamp>/summary.md` for the per-version pass counts, inconsistent cases, latency, usage, estimates and failures. The matching summary.json records each trial and failed check. Raw JSON reports are saved after each version finishes. Rebuild a completed batch report with current rates using `python -m evals.compare --summarize evals/reports/batches/<timestamp>`. Use the actual folder name. This reads existing reports without API calls. The command exits nonzero on any candidate failure or incomplete batch. Improvement means more passing trials, not statistical significance. Keep generated batches private until reviewed.

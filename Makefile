@@ -22,3 +22,7 @@ eval: .venv/ready
 
 eval-llm: .venv/evals-ready
 	$(PY) -m evals.run_eval $(ARGS)
+
+.PHONY: eval-compare
+eval-compare: .venv/evals-ready
+	$(PY) -m evals.compare $(ARGS)
