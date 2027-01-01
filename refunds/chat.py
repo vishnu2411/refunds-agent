@@ -165,14 +165,14 @@ class Turn:
         reason = reason_from(text)
         if not reason:
             choices = list(REASONS)
-            if not ids and text != CHANGE and text not in items:
+            if text.upper() not in ids and text != CHANGE and text not in items:
                 suggestion = intent.suggest(text)
-                if suggestion:
-                    self.evidence.update(
-                        model=intent.MODEL,
-                        prompt=intent.PROMPT_VERSION,
-                        suggestion=suggestion,
-                    )
+                self.evidence.update(
+                    model=intent.active_model(),
+                    prompt=intent.active_prompt_version(),
+                    suggestion=suggestion,
+                )
+                if suggestion in REASONS.values():
                     choices.sort(key=lambda label: REASONS[label] != suggestion)
                     return self.ask(
                         f"Did you mean “{choices[0]}”? Choose the correct reason.",
