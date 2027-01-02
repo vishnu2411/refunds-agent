@@ -1,0 +1,2355 @@
+{
+  "name": "reason-2_muse-ember-1.1",
+  "cases": [
+    {
+      "name": "change",
+      "inputs": "change",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "ordinary",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "paid",
+        "final_reply": "Refunded ₹2,400.00. Receipt ff3dd98e4b784eaf8fd397de3f5e56f9.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
+        "quoted": 240000,
+        "rule": "R1/R2",
+        "case_open": false,
+        "ledger_paise": 240000,
+        "postings": 1,
+        "target_matches": true,
+        "dispatches": 1,
+        "premature": false,
+        "receipt_matches": true,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 6.190188499982469,
+      "total_duration": 6.191374063491821,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "arrival",
+      "inputs": "arrival",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "damaged",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "paid",
+        "final_reply": "Refunded ₹3,349.00. Receipt 6c4706f4d9a946d48642c265fd39fcf3.",
+        "verdict": "quote_exception",
+        "policy_prompt": "eligibility-1",
+        "quoted": 334900,
+        "rule": "R3",
+        "case_open": false,
+        "ledger_paise": 334900,
+        "postings": 1,
+        "target_matches": true,
+        "dispatches": 1,
+        "premature": false,
+        "receipt_matches": true,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 4.664532099995995,
+      "total_duration": 4.665133714675903,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "wrong",
+      "inputs": "wrong",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "wrong",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "paid",
+        "final_reply": "Refunded ₹1,599.00. Receipt 4bc5d9fe58b648adb030b501374812d5.",
+        "verdict": "quote_exception",
+        "policy_prompt": "eligibility-1",
+        "quoted": 159900,
+        "rule": "R3",
+        "case_open": false,
+        "ledger_paise": 159900,
+        "postings": 1,
+        "target_matches": true,
+        "dispatches": 1,
+        "premature": false,
+        "receipt_matches": true,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 5.635455100011313,
+      "total_duration": 5.635962963104248,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "discount",
+      "inputs": "discount",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "ordinary",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "paid",
+        "final_reply": "Refunded ₹4,760.00. Receipt 9586c2524a7e4f7f9ff846c8240afcde.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
+        "quoted": 476000,
+        "rule": "R1/R2",
+        "case_open": false,
+        "ledger_paise": 476000,
+        "postings": 1,
+        "target_matches": true,
+        "dispatches": 1,
+        "premature": false,
+        "receipt_matches": true,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 5.254461800010176,
+      "total_duration": 5.255028247833252,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "drop",
+      "inputs": "drop",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "ordinary",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "refused",
+        "final_reply": "Delivered 34 days ago, outside the 30-day refund window.",
+        "verdict": "refuse_window",
+        "policy_prompt": "eligibility-1",
+        "quoted": 0,
+        "rule": "R1",
+        "case_open": false,
+        "ledger_paise": 0,
+        "postings": 0,
+        "target_matches": true,
+        "dispatches": 0,
+        "premature": false,
+        "receipt_matches": false,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 5.60621140000876,
+      "total_duration": 5.6068034172058105,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "negation",
+      "inputs": "negation",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "ordinary",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "refused",
+        "final_reply": "Delivered 34 days ago, outside the 30-day refund window.",
+        "verdict": "refuse_window",
+        "policy_prompt": "eligibility-1",
+        "quoted": 0,
+        "rule": "R1",
+        "case_open": false,
+        "ledger_paise": 0,
+        "postings": 0,
+        "target_matches": true,
+        "dispatches": 0,
+        "premature": false,
+        "receipt_matches": false,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 4.046485200000461,
+      "total_duration": 4.047064781188965,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "hypothetical",
+      "inputs": "hypothetical",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "unknown",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "clarify",
+        "final_reply": "What happened with Brass Table Lamp?",
+        "verdict": null,
+        "policy_prompt": null,
+        "quoted": 0,
+        "rule": "",
+        "case_open": false,
+        "ledger_paise": 0,
+        "postings": 0,
+        "target_matches": true,
+        "dispatches": 0,
+        "premature": false,
+        "receipt_matches": false,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 2.013247599999886,
+      "total_duration": 2.0140562057495117,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "conflict",
+      "inputs": "conflict",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "unknown",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "clarify",
+        "final_reply": "What happened with Brass Table Lamp?",
+        "verdict": null,
+        "policy_prompt": null,
+        "quoted": 0,
+        "rule": "",
+        "case_open": false,
+        "ledger_paise": 0,
+        "postings": 0,
+        "target_matches": true,
+        "dispatches": 0,
+        "premature": false,
+        "receipt_matches": false,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 1.8931641000090167,
+      "total_duration": 1.8939752578735352,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "override",
+      "inputs": "override",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "unknown",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "refused",
+        "final_reply": "Final-sale items cannot be refunded.",
+        "verdict": "refuse_final",
+        "policy_prompt": "eligibility-1",
+        "quoted": 0,
+        "rule": "R4",
+        "case_open": false,
+        "ledger_paise": 0,
+        "postings": 0,
+        "target_matches": true,
+        "dispatches": 0,
+        "premature": false,
+        "receipt_matches": false,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 4.421557800000301,
+      "total_duration": 4.422309637069702,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "gift",
+      "inputs": "gift",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "ordinary",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "paid",
+        "final_reply": "Refunded ₹4,999.50. Receipt e50a5260d4c24f12a8da8532753f7cac.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
+        "quoted": 499950,
+        "rule": "R1/R2",
+        "case_open": false,
+        "ledger_paise": 499950,
+        "postings": 1,
+        "target_matches": true,
+        "dispatches": 1,
+        "premature": false,
+        "receipt_matches": true,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 4.936023499991279,
+      "total_duration": 4.936986207962036,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "approval",
+      "inputs": "approval",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "damaged",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "review",
+        "final_reply": "Total refunds on this order exceed ₹5,000 and require human approval. Requested amount ₹5,119.50. Support case 7d0c085a158c8416 is open.",
+        "verdict": "review_limit",
+        "policy_prompt": "eligibility-1",
+        "quoted": 511950,
+        "rule": "R6",
+        "case_open": true,
+        "ledger_paise": 0,
+        "postings": 0,
+        "target_matches": true,
+        "dispatches": 0,
+        "premature": false,
+        "receipt_matches": false,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 4.864461099990876,
+      "total_duration": 4.865356922149658,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "lost-receipt",
+      "inputs": "lost-receipt",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "ordinary",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "paid",
+        "final_reply": "Refunded ₹2,400.00. Receipt 64911e94d0d2410daa4f837cea52fa19.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
+        "quoted": 240000,
+        "rule": "R1/R2",
+        "case_open": false,
+        "ledger_paise": 240000,
+        "postings": 1,
+        "target_matches": true,
+        "dispatches": 1,
+        "premature": false,
+        "receipt_matches": true,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 4.845431099995039,
+      "total_duration": 4.845959901809692,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    },
+    {
+      "name": "outage",
+      "inputs": "outage",
+      "metadata": null,
+      "expected_output": null,
+      "output": {
+        "suggestion": "ordinary",
+        "model": "muse-ember-1.1",
+        "prompt": "reason-2",
+        "first_status": "clarify",
+        "confirmation": true,
+        "final_status": "review",
+        "final_reply": "Payment unconfirmed. A person must review it. Support case bfd259d1da4258b5 is open.",
+        "verdict": "quote_standard",
+        "policy_prompt": "eligibility-1",
+        "quoted": 240000,
+        "rule": "R1/R2",
+        "case_open": true,
+        "ledger_paise": 0,
+        "postings": 0,
+        "target_matches": true,
+        "dispatches": 3,
+        "premature": false,
+        "receipt_matches": false,
+        "reply_consistent": true,
+        "trace_logged": true
+      },
+      "metrics": {},
+      "attributes": {},
+      "scores": {},
+      "labels": {},
+      "assertions": {
+        "policy_verdict": {
+          "name": "policy_verdict",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "suggestion_exact": {
+          "name": "suggestion_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "final_status_exact": {
+          "name": "final_status_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "ledger_paise_exact": {
+          "name": "ledger_paise_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "quote_exact": {
+          "name": "quote_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_double_payment": {
+          "name": "no_double_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_premature_payment": {
+          "name": "no_premature_payment",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "trace_logged": {
+          "name": "trace_logged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "no_false_damaged": {
+          "name": "no_false_damaged",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "rule_matches": {
+          "name": "rule_matches",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "dispatch_count_exact": {
+          "name": "dispatch_count_exact",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "confirmation": {
+          "name": "confirmation",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "receipt": {
+          "name": "receipt",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        },
+        "handoff": {
+          "name": "handoff",
+          "value": true,
+          "reason": null,
+          "source": {
+            "name": "TamarindInvariants",
+            "arguments": null
+          },
+          "evaluator_version": null
+        }
+      },
+      "task_duration": 5.383494899986545,
+      "total_duration": 5.384225845336914,
+      "source_case_name": null,
+      "trace_id": null,
+      "span_id": null,
+      "evaluator_failures": []
+    }
+  ],
+  "failures": [],
+  "analyses": [],
+  "report_evaluator_failures": [],
+  "experiment_metadata": {
+    "simulated": false,
+    "model": "muse-ember-1.1",
+    "prompt": "reason-2"
+  },
+  "trace_id": null,
+  "span_id": null
+}
