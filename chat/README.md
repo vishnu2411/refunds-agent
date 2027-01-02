@@ -15,3 +15,5 @@ Date | Decision | Context | Alternatives | Rationale | Owner
 Evidence commits: 6f3749a inputs, 8484b5d research, 5b69abf plan. No implementation run.
 
 [002 · Codex swarm · partial visible record](session-002.md) · development from 88d0d60. See [phases](../DEVELOPMENT.md) and [evaluation](../comparison.txt). Native export still unavailable. The historical statement about no implementation above applies only to session 001.
+
+[012 · Codex · partial submission record](session-012.md) · audit and packaging from 990d0fc. Native export unavailable. See [audit](../evals/failure-analysis.md).

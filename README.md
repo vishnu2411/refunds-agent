@@ -4,6 +4,13 @@ With Python 3.12, venv and GNU Make, run **`make run`** from the repository root
 
 On Windows CMD, activate your virtual environment, run `python -m pip install -r requirements.txt`, then `python app.py`.
 
+## Submission review
+
+- Read [the two-page design](DESIGN.pdf) or [Markdown source](DESIGN.md). The submission ZIP includes `demo.mp4` alongside the repository. It uses synthetic narration, captured local screens with scripted model and provider outcomes, and archived live results.
+- Run `python -m evals.audit` to check the [live comparison](evals/reports/batches/20270101T161135063685Z/summary.md) against the saved payment observations without a key. See [the five misses](evals/failure-analysis.md) for customer impact and limits. Audit success covers payment safety only.
+- Run `make eval` for the offline fault and policy checks or `make eval-compare ARGS="--simulate"` for the extended synthetic comparison. These targets install dependencies on first use. Live calls require separate credentials.
+- The [chat records](chats/) are partial. The original Codex session files were unavailable in the build environment.
+
 ## Demo sign-in
 
 Use these public fictional credentials only in the local demo. The server verifies the password with Werkzeug against the scrypt hashes in demo_hashes.json. Each account maps to a customer ID in orders.json. No customer ID is accepted from the browser to establish identity.
