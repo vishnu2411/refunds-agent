@@ -28,7 +28,14 @@ CREATE TABLE IF NOT EXISTS turns (
 
 def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
     app = Flask(__name__)
-    app.config.update(MAX_CONTENT_LENGTH=8192, TRUSTED_HOSTS=["localhost", "127.0.0.1"])
+    cloud = bool(os.getenv("K_SERVICE"))
+    hosts = ["localhost", "127.0.0.1"]
+    if cloud:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=0, x_proto=1)
+        hosts.append(".run.app")
+    app.config.update(MAX_CONTENT_LENGTH=8192, TRUSTED_HOSTS=hosts)
     records = json.loads(SEED.read_text(encoding="utf-8"))["customers"]
     customers = {c["id"]: c["name"] for c in records}
     emails = {c["email"].casefold(): c["id"] for c in records}
@@ -88,7 +95,9 @@ def create_app(directory: Path = Path("instance"), faults=None) -> Flask:
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Frame-Options"] = "DENY"
         if "new_sid" in g:
-            response.set_cookie("sid", g.new_sid, httponly=True, samesite="Strict")
+            response.set_cookie(
+                "sid", g.new_sid, httponly=True, secure=cloud, samesite="Strict"
+            )
         return response
 
     def start(customer_id=""):

@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!app.py
+!orders.json
+!demo_hashes.json
+!refund-policy.md
+!refunds/
+refunds/*
+!refunds/*.py
+!templates/
+templates/*
+!templates/index.html
