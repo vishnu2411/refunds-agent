@@ -1,4 +1,10 @@
-# Tamarind Home · local refund agent
+# Tamarind Home · refund agent
+
+[Open the Cloud Run demo](https://tamarind-refunds-demo-92622097777.asia-south1.run.app) · [Demo accounts](#demo-sign-in) · [Live evaluation results](evals/reports/batches/20270101T161135063685Z/summary.md)
+
+Use fictional inputs only. Payments are simulated. The hosted demo shares state across visitors, and Cloud Run can discard that state whenever it replaces an instance. If you see HTTP 403 before sign-in, Cloud Run requires authorized access. The [deployment script](deploy-demo.sh) sets private access on each deployment.
+
+## Run locally
 
 With Python 3.12, venv and GNU Make, run **`make run`** from the repository root. The first run downloads the pinned dependencies. Open http://127.0.0.1:5000 in a local browser. Stop with Ctrl+C. **A model key is required for new refund quotes.** Without one, the app still opens, but routes eligibility requests to support.
 
@@ -13,7 +19,7 @@ On Windows CMD, activate your virtual environment, run `python -m pip install -r
 
 ## Demo sign-in
 
-Use these public fictional credentials only in the local demo. The server verifies the password with Werkzeug against the scrypt hashes in demo_hashes.json. Each account maps to a customer ID in orders.json. No customer ID is accepted from the browser to establish identity.
+Use these public fictional credentials only in the hosted or local Tamarind Home demo. The server verifies the password with Werkzeug against the scrypt hashes in demo_hashes.json. Each account maps to a customer ID in orders.json. No customer ID is accepted from the browser to establish identity.
 
 | Email | Demo password |
 |---|---|
@@ -34,6 +40,21 @@ Sign in, open a purchase in **My Orders**, then select **Request a refund** besi
 For a reproducible lost receipt, start with `DEMO_FAULTS=after make run` and confirm a fresh eligible item. Inspect the chat reference with `.venv/bin/python trace.py CHAT_REFERENCE`. Look for a timeout after commit followed by receipt lookup. Use `DEMO_FAULTS=fail,fail,fail make run` on another unpaid line to see unresolved payment review. Scripts apply to fresh attempts in sequence, then succeed. By default a fresh attempt has a 20% fault probability. Refunds persist across restarts and new chats. Run in a clean checkout for a fresh demo.
 
 **Operator view.** Run `.venv/bin/python trace.py` to list support cases. The local queue records requests for human attention. It sends no messages and grants no approvals. Chat, claims and fake provider ledgers live under ignored `instance/`. Keep all three together. Only use fictional inputs. This is local demo authentication. Production would require private credentials, HTTPS, session expiry and login throttling.
+
+## Reset demo data
+
+**Cloud Run operators** can start a fresh revision from Google Cloud Shell. This interrupts active sessions and starts with empty chat, support, claim and payment databases for everyone on the new revision. Save any traces you need first.
+
+```bash
+gcloud run services update tamarind-refunds-demo \
+  --region=asia-south1 \
+  --project=gen-lang-client-0254204663 \
+  --update-env-vars="RESET_TIMESTAMP=$(date +%s)"
+```
+
+The timestamp triggers a new revision. The reset depends on instance-local SQLite storage. Verify the new revision receives 100% of traffic, then sign in again. The original fixture still marks TH-1006 as refunded. See [Cloud Run setup](CLOUD_RUN.md) for Secret Manager and deployment details.
+
+**Local operators** should stop the app and run `python reset_demo.py` from the repository root. The script backs up existing state under `instance/backups/` and creates a local copy of the orders with all refund history cleared, including TH-1006. It ignores arguments, so even `--help` performs a reset. Restart the app and sign in again.
 
 ## LLM-assisted refund conversations
 
